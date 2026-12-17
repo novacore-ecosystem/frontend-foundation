@@ -1,6 +1,6 @@
 {
   "name": "@novacore/frontend-foundation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic frontend foundation: tenant bootstrap, i18n resolution, date/number/currency/phone/string utilities.",
   "type": "module",
   "main": "./dist/index.js",
