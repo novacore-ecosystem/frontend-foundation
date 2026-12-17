@@ -19,7 +19,11 @@
       "types": "./dist/realtime/index.d.ts",
       "import": "./dist/realtime/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js"
+    }
   },
   "files": [
     "dist"
