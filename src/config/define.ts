@@ -28,6 +28,8 @@ export function defineAppConfig(input: AppConfigInput): AppConfig {
         auth: {
             enabled: input.auth?.enabled ?? true,
             service: input.auth?.service ?? "accounts",
+            mePath:
+                input.auth?.mePath === undefined ? "/me" : input.auth.mePath,
             loginPath: input.auth?.loginPath ?? "/login",
             afterLoginPath: input.auth?.afterLoginPath ?? "/",
             publicPaths: input.auth?.publicPaths ?? [],

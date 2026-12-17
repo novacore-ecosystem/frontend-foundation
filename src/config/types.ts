@@ -41,6 +41,8 @@ export interface AppConfigInput {
         enabled?: boolean;
         /** Key in `api.services` of the service that signs users in */
         service?: string;
+        /** Path of the current-user endpoint; null reads the user from the token */
+        mePath?: string | null;
         /** Page guests are sent to */
         loginPath?: string;
         /** Page users land on after signing in */
@@ -83,6 +85,7 @@ export interface AppConfig {
     auth: {
         enabled: boolean;
         service: string;
+        mePath: string | null;
         loginPath: string;
         afterLoginPath: string;
         publicPaths: readonly string[];
