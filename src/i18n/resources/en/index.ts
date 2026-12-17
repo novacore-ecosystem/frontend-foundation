@@ -3,7 +3,6 @@ import { auth } from "./auth";
 import { common } from "./common";
 import { errors } from "./errors";
 import { navigation } from "./navigation";
-import { permissions } from "./permissions";
 import { validation } from "./validation";
 
 /**
@@ -20,5 +19,4 @@ export const en = {
     auth,
     validation,
     errors,
-    permissions,
 };
