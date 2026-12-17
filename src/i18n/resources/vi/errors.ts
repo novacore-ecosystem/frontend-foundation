@@ -1,57 +1,33 @@
 import type { errors as enErrors } from "../en/errors";
 
 export const errors = {
-    system: {
-        error: "Đã xảy ra lỗi. Vui lòng thử lại.",
-    },
-    validation: {
-        failed: "Xác thực thất bại",
-        invalidInput: "Dữ liệu nhập không hợp lệ",
-        requiredField: "Thiếu trường bắt buộc",
-        invalidFormat: "Định dạng không hợp lệ",
-        duplicateEntry: "Dữ liệu này đã tồn tại",
-    },
-    client: {
-        badRequest: "Yêu cầu không hợp lệ",
-        notFound: "Không tìm thấy tài nguyên",
-        conflict: "Dữ liệu bị xung đột",
-        tooManyRequests: "Quá nhiều yêu cầu — vui lòng thử lại sau",
-    },
-    auth: {
-        invalidCredentials: "Thông tin đăng nhập không hợp lệ",
-        tokenExpired: "Phiên đăng nhập của bạn đã hết hạn",
-        invalidToken:
-            "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.",
-        insufficientPermissions: "Bạn không có quyền thực hiện hành động này",
-        unauthorized: "Bạn không có quyền thực hiện hành động này",
-        forbidden: "Truy cập bị từ chối",
-        accountLocked: "Tài khoản này đã bị khóa. Vui lòng liên hệ hỗ trợ.",
-        accountDisabled: "Tài khoản này đã bị vô hiệu hóa.",
-        sessionExpired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
-        emailNotVerified: "Vui lòng xác nhận email trước khi đăng nhập.",
-        emailResendCooldown: "Vui lòng đợi trước khi yêu cầu gửi lại email.",
-        verificationCodeLocked:
-            "Quá nhiều lần thử không hợp lệ. Vui lòng thử lại sau.",
-    },
-    user: {
-        notFound: "Không tìm thấy người dùng",
-    },
-    product: {
-        notFound: "Không tìm thấy sản phẩm",
-    },
-    order: {
-        notFound: "Không tìm thấy đơn hàng",
-    },
-    inventory: {
-        insufficientStock: "Không đủ hàng tồn kho",
-    },
-    payment: {
-        failed: "Thanh toán thất bại",
-    },
-    shipping: {
-        notFound: "Không tìm thấy lô hàng",
-    },
-    generic: {
-        fallback: "Đã xảy ra lỗi không mong muốn",
-    },
+    "SYS-0008": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "SYS-0009": "Dịch vụ đang gián đoạn. Vui lòng thử lại sau.",
+    "SYS-0010": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "SYS-0011": "Dịch vụ liên kết không phản hồi. Vui lòng thử lại.",
+    "SYS-0012": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "SYS-0013": "Thao tác mất quá nhiều thời gian. Vui lòng thử lại.",
+    "SYS-0100": "Một số trường chưa hợp lệ",
+    "SYS-0101": "Dữ liệu nhập không hợp lệ",
+    "SYS-0102": "Thiếu trường bắt buộc",
+    "SYS-0103": "Định dạng không hợp lệ",
+    "SYS-0104": "Độ dài không hợp lệ",
+    "SYS-0105": "Giá trị nằm ngoài khoảng cho phép",
+    "SYS-0106": "Dữ liệu này đã tồn tại",
+    "SYS-0200": "Yêu cầu không hợp lệ",
+    "SYS-0201": "Không tìm thấy",
+    "SYS-0202": "Dữ liệu bị xung đột",
+    "SYS-0203": "Không thể xử lý yêu cầu",
+    "SYS-0204": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
+    "SYS-0205": "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.",
+    "SYS-0300": "Thông tin đăng nhập không đúng",
+    "SYS-0301": "Phiên đăng nhập đã hết hạn",
+    "SYS-0302": "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.",
+    "SYS-0303": "Bạn không có quyền thực hiện thao tác này",
+    "SYS-0304": "Vui lòng đăng nhập để tiếp tục",
+    "SYS-0305": "Truy cập bị từ chối",
+    "SYS-0308": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+    network: "Không kết nối được máy chủ. Kiểm tra lại mạng.",
+    timeout: "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.",
+    generic: "Đã xảy ra lỗi không mong muốn",
 } as const satisfies typeof enErrors;
