@@ -1,11 +1,7 @@
 import type { TranslationDictionary, TranslationSources } from "./types";
 
 /**
- * Looks up `key` in `dict`. Supports two dictionary shapes transparently:
- * a flat dictionary with dotted keys (`{ "welcome.message": "..." }`) is
- * checked first via direct property access, then a nested dictionary
- * (`{ welcome: { message: "..." } }`) is checked by traversing `key` split
- * on `.`. Returns `undefined` if neither shape has the key.
+ * Reads a key from a dictionary that is flat, nested or a mix of both.
  */
 export function lookupTranslationKey(
     dict: TranslationDictionary | undefined,
@@ -25,54 +21,33 @@ export function lookupTranslationKey(
 }
 
 export interface ResolveTranslationResult {
-    /** The resolved translation string, or the original `key` if not found. */
+    /** Found text, or the key itself */
     value: string;
-    /** Whether the key was found in any source. */
+    /** Whether any source had the key */
     found: boolean;
 }
 
 /**
- * Resolves `key` against `sources` for `locale`, walking layers in
- * priority order: tenant override -> application dictionary -> fallback
- * dictionary.
- *
- * If `fallbackLocale` is given and differs from `locale`, and none of
- * the three layers had the key for `locale`, the same three-layer walk
- * repeats for `fallbackLocale` before giving up. This is opt-in
- * (`fallbackLocale` is `undefined` by default, meaning "no locale
- * fallback" — identical to this function's behavior before locale
- * fallback existed) so it never changes behavior for existing callers
- * that don't pass it. The full deterministic order when it IS passed:
- * tenant(locale) -> application(locale) -> fallback(locale) ->
- * tenant(fallbackLocale) -> application(fallbackLocale) ->
- * fallback(fallbackLocale) -> the key itself.
+ * Resolves a key: overrides, then each layer in the locale, then each layer in the fallback locale.
  */
 export function resolveTranslation(
     key: string,
     sources: TranslationSources,
     locale: string,
     fallbackLocale?: string): ResolveTranslationResult {
-    const layers = [
-        sources.tenant?.[locale],
-        sources.application?.[locale],
-        sources.fallback?.[locale],
-    ];
+    const layers = sources.layers ?? [];
+    const locales =
+        fallbackLocale && fallbackLocale !== locale
+            ? [locale, fallbackLocale]
+            : [locale];
 
-    for (const dict of layers) {
+    const dictionaries = [
+        sources.overrides,
+        ...locales.flatMap(tag => layers.map(layer => layer[tag])),
+    ];
+    for (const dict of dictionaries) {
         const value = lookupTranslationKey(dict, key);
         if (value !== undefined) return { value, found: true };
-    }
-
-    if (fallbackLocale && fallbackLocale !== locale) {
-        const fallbackLayers = [
-            sources.tenant?.[fallbackLocale],
-            sources.application?.[fallbackLocale],
-            sources.fallback?.[fallbackLocale],
-        ];
-        for (const dict of fallbackLayers) {
-            const value = lookupTranslationKey(dict, key);
-            if (value !== undefined) return { value, found: true };
-        }
     }
 
     return { value: key, found: false };
