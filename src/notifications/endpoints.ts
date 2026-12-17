@@ -1,7 +1,11 @@
 import type { CursorPaginatedResult } from "../api/pagination";
 import { endpoint } from "../http/endpoint";
 import { HttpMethods } from "../http/types";
-import type { NotificationListRequest, NotificationSummary, NotificationUnreadCountResponse } from "./types";
+import type {
+    NotificationListRequest,
+    NotificationSummary,
+    NotificationUnreadCountResponse,
+} from "./types";
 
 /**
  * Typed `EndpointDefinition`s for the current user's notification feed, all routed through the
@@ -14,16 +18,19 @@ import type { NotificationListRequest, NotificationSummary, NotificationUnreadCo
  * calls (see `frontend-next-shadcn`'s `useNotifications`).
  */
 export const NotificationEndpoints = {
-  list: endpoint<NotificationListRequest, CursorPaginatedResult<NotificationSummary>>({
-    method: HttpMethods.Get,
-    path: "notification/user-notifications/me",
-  }),
-  markAsRead: endpoint<{ id: string }, void>({
-    method: HttpMethods.Post,
-    path: "notification/user-notifications/:id/read",
-  }),
-  getUnreadCount: endpoint<void, NotificationUnreadCountResponse>({
-    method: HttpMethods.Get,
-    path: "notification/user-notifications/me/unread-count",
-  }),
+    list: endpoint<
+        NotificationListRequest,
+        CursorPaginatedResult<NotificationSummary>
+    >({
+        method: HttpMethods.Get,
+        path: "notification/user-notifications/me",
+    }),
+    markAsRead: endpoint<{ id: string }, void>({
+        method: HttpMethods.Post,
+        path: "notification/user-notifications/:id/read",
+    }),
+    getUnreadCount: endpoint<void, NotificationUnreadCountResponse>({
+        method: HttpMethods.Get,
+        path: "notification/user-notifications/me/unread-count",
+    }),
 } as const;

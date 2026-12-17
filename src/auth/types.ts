@@ -28,8 +28,8 @@
 
 /** Body of `AuthEndpoints.login` — headers carry tenant/app resolution, see module doc comment. */
 export interface LoginRequest {
-  email: string;
-  password: string;
+    email: string;
+    password: string;
 }
 
 /**
@@ -40,7 +40,7 @@ export interface LoginRequest {
  * on a SignalR round trip - see `refreshBootstrap` (`../bootstrap/refresh`).
  */
 export interface BootstrapVersionResponse {
-  version: number | null;
+    version: number | null;
 }
 
 /**
@@ -49,12 +49,12 @@ export interface BootstrapVersionResponse {
  * comment). `null` when signed out. Not a token pair — there is no client-visible token.
  */
 export interface AuthSession {
-  user: import("../user/types").UserProfile;
+    user: import("../user/types").UserProfile;
 }
 
 /** Body of `AuthEndpoints.forgotPassword`. Always resolves the same way whether or not the email exists (anti-enumeration) — never treat the response as confirmation the account exists. */
 export interface ForgotPasswordRequest {
-  email: string;
+    email: string;
 }
 
 /**
@@ -66,18 +66,18 @@ export interface ForgotPasswordRequest {
  * `{ remainingSeconds }`.
  */
 export interface ResendEmailRequest {
-  email: string;
-  purpose: "EmailVerification" | "PasswordReset";
+    email: string;
+    purpose: "EmailVerification" | "PasswordReset";
 }
 
 /** Body of `AuthEndpoints.register`. Field names mirror `RegisterRequest` (`Auth.API`) exactly. `middleName` is genuinely optional on the wire (defaults to `""` server-side). */
 export interface RegisterRequest {
-  email: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-  middleName?: string;
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    phoneNumber: string;
+    middleName?: string;
 }
 
 /**
@@ -87,6 +87,6 @@ export interface RegisterRequest {
  * failure (`MessageCode.VerificationCodeLocked`, `"207"`, `details: { remainingSeconds }`).
  */
 export interface ConfirmEmailRequest {
-  accountId: string;
-  token: string;
+    accountId: string;
+    token: string;
 }

@@ -2,10 +2,10 @@ import type { TranslationDictionary } from "../i18n/types";
 
 /** Identifies the tenant an application instance is running for. */
 export interface TenantIdentity {
-  /** Stable tenant identifier (e.g. a UUID or slug). */
-  id: string;
-  /** Human-readable tenant name, if available. */
-  name?: string;
+    /** Stable tenant identifier (e.g. a UUID or slug). */
+    id: string;
+    /** Human-readable tenant name, if available. */
+    name?: string;
 }
 
 /**
@@ -36,48 +36,48 @@ export type BootstrapMetadata = Record<string, unknown>;
  * generic shape.
  */
 export interface TenantBootstrap {
-  /**
-   * The tenant's Bootstrap Version this payload was built from — the single source of truth
-   * for "is my local copy still current." Compared against a server-pushed/returned version
-   * (SignalR's `BootstrapVersionChanged`, or the `version` field on a login/refresh response)
-   * to decide whether a refetch is needed; see `refreshBootstrap` in `./refresh`.
-   */
-  version: number;
-  /** The tenant this bootstrap payload belongs to. */
-  tenant: TenantIdentity;
-  /** BCP 47 locale tag active for this session (e.g. `"en-US"`, `"vi-VN"`). */
-  locale: string;
-  /** IANA timezone name (e.g. `"Asia/Ho_Chi_Minh"`). Optional — not every consumer needs it. */
-  timezone?: string;
-  /** Translation dictionaries for the active locale, keyed by source layer (see the `i18n` module). */
-  translations?: {
-    tenant?: TranslationDictionary;
-    application?: TranslationDictionary;
-    fallback?: TranslationDictionary;
-  };
-  /** Opaque theme data, interpreted by a framework-specific UI layer. */
-  theme?: ThemeSettings;
-  /** Arbitrary tenant/application settings. */
-  settings?: BootstrapSettings;
-  /** Feature flags active for this tenant/session. */
-  features?: FeatureFlags;
-  /** Free-form metadata not covered by the fields above. */
-  metadata?: BootstrapMetadata;
+    /**
+     * The tenant's Bootstrap Version this payload was built from — the single source of truth
+     * for "is my local copy still current." Compared against a server-pushed/returned version
+     * (SignalR's `BootstrapVersionChanged`, or the `version` field on a login/refresh response)
+     * to decide whether a refetch is needed; see `refreshBootstrap` in `./refresh`.
+     */
+    version: number;
+    /** The tenant this bootstrap payload belongs to. */
+    tenant: TenantIdentity;
+    /** BCP 47 locale tag active for this session (e.g. `"en-US"`, `"vi-VN"`). */
+    locale: string;
+    /** IANA timezone name (e.g. `"Asia/Ho_Chi_Minh"`). Optional — not every consumer needs it. */
+    timezone?: string;
+    /** Translation dictionaries for the active locale, keyed by source layer (see the `i18n` module). */
+    translations?: {
+        tenant?: TranslationDictionary;
+        application?: TranslationDictionary;
+        fallback?: TranslationDictionary;
+    };
+    /** Opaque theme data, interpreted by a framework-specific UI layer. */
+    theme?: ThemeSettings;
+    /** Arbitrary tenant/application settings. */
+    settings?: BootstrapSettings;
+    /** Feature flags active for this tenant/session. */
+    features?: FeatureFlags;
+    /** Free-form metadata not covered by the fields above. */
+    metadata?: BootstrapMetadata;
 }
 
 /** One language's effective (tenant override merged over the fallback) translation payload — see `TenantBootstrapResponse.translations`. */
 export interface EffectiveTranslation {
-  configuration: Record<string, unknown>;
-  dictionary: Record<string, unknown>;
+    configuration: Record<string, unknown>;
+    dictionary: Record<string, unknown>;
 }
 
 /** Identifying/branding fields for the tenant a `TenantBootstrapResponse` was built for. */
 export interface TenantBootstrapInfo {
-  id: string;
-  code: string;
-  name: string;
-  logoUrl?: string | null;
-  faviconUrl?: string | null;
+    id: string;
+    code: string;
+    name: string;
+    logoUrl?: string | null;
+    faviconUrl?: string | null;
 }
 
 /**
@@ -92,8 +92,8 @@ export interface TenantBootstrapInfo {
  * other.
  */
 export interface TenantBootstrapResponse {
-  version: number;
-  tenant: TenantBootstrapInfo;
-  supportedLanguages: string[];
-  translations: Record<string, EffectiveTranslation>;
+    version: number;
+    tenant: TenantBootstrapInfo;
+    supportedLanguages: string[];
+    translations: Record<string, EffectiveTranslation>;
 }

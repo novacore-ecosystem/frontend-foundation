@@ -15,21 +15,21 @@
  * when no backend-provided translation exists yet for a given locale.
  */
 export const permissions = {
-  root: "Full system access",
-  user: "Platform user",
-  categories: {
-    role: "Roles",
-    permission: "Permissions",
-    product: "Products",
-    inventory: "Inventory",
-    warehouse: "Warehouses",
-    order: "Orders",
-    audit: "Audit",
-    notification: "Notifications",
-    users: "User management",
-    tenant: "Tenants",
-    app: "Applications",
-    "registration-defaults": "Registration defaults",
-    system: "System",
-  },
+    root: "Full system access",
+    user: "Platform user",
+    categories: {
+        role: "Roles",
+        permission: "Permissions",
+        product: "Products",
+        inventory: "Inventory",
+        warehouse: "Warehouses",
+        order: "Orders",
+        audit: "Audit",
+        notification: "Notifications",
+        users: "User management",
+        tenant: "Tenants",
+        app: "Applications",
+        "registration-defaults": "Registration defaults",
+        system: "System",
+    },
 };

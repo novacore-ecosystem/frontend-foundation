@@ -1,7 +1,7 @@
 import {
-  isValidPhoneNumber as isValidPhoneNumberImpl,
-  parsePhoneNumberFromString,
-  type CountryCode,
+    isValidPhoneNumber as isValidPhoneNumberImpl,
+    parsePhoneNumberFromString,
+    type CountryCode,
 } from "libphonenumber-js";
 
 /**
@@ -36,13 +36,14 @@ export type PhoneRegionCode = CountryCode;
  * @returns the formatted number, or `null` if `value` could not be parsed.
  */
 export function formatPhoneNumber(
-  value: string,
-  region?: PhoneRegionCode,
-  style: "international" | "national" = "international",
-): string | null {
-  const phoneNumber = parsePhoneNumberFromString(value, region);
-  if (!phoneNumber) return null;
-  return style === "national" ? phoneNumber.formatNational() : phoneNumber.formatInternational();
+    value: string,
+    region?: PhoneRegionCode,
+    style: "international" | "national" = "international"): string | null {
+    const phoneNumber = parsePhoneNumberFromString(value, region);
+    if (!phoneNumber) return null;
+    return style === "national"
+        ? phoneNumber.formatNational()
+        : phoneNumber.formatInternational();
 }
 
 /**
@@ -52,10 +53,12 @@ export function formatPhoneNumber(
  * @param region ISO 3166-1 alpha-2 region code, required when `value` is not already in E.164 form.
  * @returns the E.164-formatted number, or `null` if `value` could not be parsed.
  */
-export function normalizePhoneNumber(value: string, region?: PhoneRegionCode): string | null {
-  const phoneNumber = parsePhoneNumberFromString(value, region);
-  if (!phoneNumber) return null;
-  return phoneNumber.number;
+export function normalizePhoneNumber(
+    value: string,
+    region?: PhoneRegionCode): string | null {
+    const phoneNumber = parsePhoneNumberFromString(value, region);
+    if (!phoneNumber) return null;
+    return phoneNumber.number;
 }
 
 /**
@@ -63,6 +66,8 @@ export function normalizePhoneNumber(value: string, region?: PhoneRegionCode): s
  * inferred, if E.164) region. Validity checks the numbering plan — number
  * length and prefix rules for that country — not just that it parses.
  */
-export function isValidPhoneNumber(value: string, region?: PhoneRegionCode): boolean {
-  return isValidPhoneNumberImpl(value, region);
+export function isValidPhoneNumber(
+    value: string,
+    region?: PhoneRegionCode): boolean {
+    return isValidPhoneNumberImpl(value, region);
 }

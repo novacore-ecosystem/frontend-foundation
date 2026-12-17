@@ -11,9 +11,9 @@ import { zhCN } from "./zh-CN";
  * locale's `index.ts`).
  */
 export const TRANSLATION_RESOURCES: Record<Locale, typeof en> = {
-  en,
-  vi,
-  "zh-CN": zhCN,
+    en,
+    vi,
+    "zh-CN": zhCN,
 };
 
 export { en, vi, zhCN };

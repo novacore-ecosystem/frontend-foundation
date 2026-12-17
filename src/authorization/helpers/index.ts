@@ -18,27 +18,31 @@ import { Permissions, type Permission } from "../permissions";
  * state (a `usePermission()` hook, a Pinia getter, etc.) is a future
  * framework adapter's job, not this package's.
  */
-export function hasAnyPermission(owned: readonly string[], required: readonly (Permission | string)[]): boolean {
-  const ownedSet = new Set(owned);
+export function hasAnyPermission(
+    owned: readonly string[],
+    required: readonly (Permission | string)[]): boolean {
+    const ownedSet = new Set(owned);
 
-  if (ownedSet.has(Permissions.Root)) return true;
+    if (ownedSet.has(Permissions.Root)) return true;
 
-  for (const permission of required) {
-    if (ownedSet.has(permission)) return true;
+    for (const permission of required) {
+        if (ownedSet.has(permission)) return true;
 
-    const separatorIndex = permission.indexOf(":");
-    if (separatorIndex > 0) {
-      const aggregate = `${permission.slice(0, separatorIndex)}:full`;
-      if (ownedSet.has(aggregate)) return true;
+        const separatorIndex = permission.indexOf(":");
+        if (separatorIndex > 0) {
+            const aggregate = `${permission.slice(0, separatorIndex)}:full`;
+            if (ownedSet.has(aggregate)) return true;
+        }
     }
-  }
 
-  return false;
+    return false;
 }
 
 /** Checks a single permission. Equivalent to `hasAnyPermission(owned, [permission])`. */
-export function hasPermission(owned: readonly string[], permission: Permission | string): boolean {
-  return hasAnyPermission(owned, [permission]);
+export function hasPermission(
+    owned: readonly string[],
+    permission: Permission | string): boolean {
+    return hasAnyPermission(owned, [permission]);
 }
 
 /**
@@ -51,6 +55,8 @@ export function hasPermission(owned: readonly string[], permission: Permission |
  * extension of the same evaluation rule for frontend call sites that
  * gate a feature behind multiple independent permissions.
  */
-export function hasAllPermissions(owned: readonly string[], required: readonly (Permission | string)[]): boolean {
-  return required.every((permission) => hasAnyPermission(owned, [permission]));
+export function hasAllPermissions(
+    owned: readonly string[],
+    required: readonly (Permission | string)[]): boolean {
+    return required.every(permission => hasAnyPermission(owned, [permission]));
 }

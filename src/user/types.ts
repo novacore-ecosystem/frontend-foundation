@@ -19,38 +19,40 @@
 
 /** A superset of fields a real Auth/User API may expose — every field but `id`/`displayName` is optional, matching `UserProfileData`'s own "only fill in what the backend actually returns" contract. */
 export interface UserProfile {
-  id: string;
-  displayName: string;
-  email?: string;
-  username?: string;
-  avatarUrl?: string;
-  status?: string;
-  tenantId?: string;
-  tenantName?: string;
-  roles?: string[];
+    id: string;
+    displayName: string;
+    email?: string;
+    username?: string;
+    avatarUrl?: string;
+    status?: string;
+    tenantId?: string;
+    tenantName?: string;
+    roles?: string[];
 }
 
 /** One label/value pair of read-only profile metadata not covered by `UserProfile`'s fixed fields — same open-ended pattern as the Access Control module's `SubjectDetailField`, so an application only surfaces metadata its backend actually has. */
 export interface UserDetailField {
-  label: string;
-  value: string;
+    label: string;
+    value: string;
 }
 
 /** `UserProfile` plus whatever additional read-only metadata the backend exposes for a given user id (e.g. viewed by an admin) — `fields` is omitted, not empty-arrayed, when there's nothing further to show. */
 export interface UserDetail extends UserProfile {
-  fields?: UserDetailField[];
+    fields?: UserDetailField[];
 }
 
-export type UpdateProfileRequest = Partial<Pick<UserProfile, "displayName" | "email">>;
+export type UpdateProfileRequest = Partial<
+    Pick<UserProfile, "displayName" | "email">
+>;
 
 /** Changing your own password while authenticated — requires proving you hold the current one. Distinct from `ResetPasswordRequest`, which follows a forgot-password email link and has no current password to check. */
 export interface ChangePasswordRequest {
-  currentPassword: string;
-  newPassword: string;
+    currentPassword: string;
+    newPassword: string;
 }
 
 /** Completing a forgot-password flow: `token` is the opaque value from the emailed reset link (see `AuthEndpoints.forgotPassword`). */
 export interface ResetPasswordRequest {
-  token: string;
-  newPassword: string;
+    token: string;
+    newPassword: string;
 }

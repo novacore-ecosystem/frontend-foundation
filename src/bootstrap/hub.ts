@@ -9,7 +9,7 @@ import { hub } from "../realtime/hub";
  * as `refreshBootstrap`'s `targetVersion` (`./refresh`) so an already-applied version is a no-op.
  */
 export interface BootstrapHubEvents extends Record<string, unknown> {
-  BootstrapVersionChanged: number;
+    BootstrapVersionChanged: number;
 }
 
 /**

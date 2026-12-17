@@ -2,8 +2,8 @@ import type { RealtimeEventHandler, RealtimeUnsubscribe } from "./event";
 
 /** A single typed hub method: what it's invoked with, and what it resolves to. */
 export interface RealtimeMethodContract {
-  request: unknown;
-  response: unknown;
+    request: unknown;
+    response: unknown;
 }
 
 /**
@@ -18,27 +18,37 @@ export interface RealtimeMethodContract {
  * the runtime object is just `{ name }`.
  */
 export interface RealtimeHubDefinition<
-  TEvents extends Record<string, unknown> = Record<string, unknown>,
-  TMethods extends Record<string, RealtimeMethodContract> = Record<string, RealtimeMethodContract>,
+    TEvents extends Record<string, unknown> = Record<string, unknown>,
+    TMethods extends Record<string, RealtimeMethodContract> = Record<
+        string,
+        RealtimeMethodContract
+    >,
 > {
-  readonly name: string;
-  readonly __events?: TEvents;
-  readonly __methods?: TMethods;
+    readonly name: string;
+    readonly __events?: TEvents;
+    readonly __methods?: TMethods;
 }
 
 /** Declares a {@link RealtimeHubDefinition}. Bind it to a live connection via `RealtimeClient.forHub`. */
 export function hub<
-  TEvents extends Record<string, unknown> = Record<string, never>,
-  TMethods extends Record<string, RealtimeMethodContract> = Record<string, never>,
+    TEvents extends Record<string, unknown> = Record<string, never>,
+    TMethods extends Record<string, RealtimeMethodContract> = Record<
+        string,
+        never
+    >,
 >(config: { name: string }): RealtimeHubDefinition<TEvents, TMethods> {
-  return { name: config.name };
+    return { name: config.name };
 }
 
 /** The typed subscribe/invoke surface `RealtimeClient.forHub` returns for a given {@link RealtimeHubDefinition}. */
 export interface TypedRealtimeHub<
-  TEvents extends Record<string, unknown>,
-  TMethods extends Record<string, RealtimeMethodContract>,
+    TEvents extends Record<string, unknown>,
+    TMethods extends Record<string, RealtimeMethodContract>,
 > {
-  subscribe<K extends keyof TEvents & string>(event: K, handler: RealtimeEventHandler<TEvents[K]>): RealtimeUnsubscribe;
-  invoke<K extends keyof TMethods & string>(method: K, request: TMethods[K]["request"]): Promise<TMethods[K]["response"]>;
+    subscribe<K extends keyof TEvents & string>(
+        event: K,
+        handler: RealtimeEventHandler<TEvents[K]>): RealtimeUnsubscribe;
+    invoke<K extends keyof TMethods & string>(
+        method: K,
+        request: TMethods[K]["request"]): Promise<TMethods[K]["response"]>;
 }

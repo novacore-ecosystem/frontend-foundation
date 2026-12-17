@@ -1,10 +1,10 @@
 import { endpoint } from "../http/endpoint";
 import { HttpMethods } from "../http/types";
 import type {
-  GetRegistrationDefaultsRequest,
-  GetRegistrationDefaultsResponse,
-  ReplaceRegistrationDefaultPermissionsRequest,
-  ReplaceRegistrationDefaultRolesRequest,
+    GetRegistrationDefaultsRequest,
+    GetRegistrationDefaultsResponse,
+    ReplaceRegistrationDefaultPermissionsRequest,
+    ReplaceRegistrationDefaultRolesRequest,
 } from "./types";
 
 /**
@@ -14,16 +14,22 @@ import type {
  * route param is extracted — see `resolveEndpointPath` (`../http/endpoint`).
  */
 export const RegistrationDefaultsEndpoints = {
-  get: endpoint<GetRegistrationDefaultsRequest, GetRegistrationDefaultsResponse>({
-    method: HttpMethods.Get,
-    path: "/auth/apps/:appId/registration-defaults",
-  }),
-  replacePermissions: endpoint<ReplaceRegistrationDefaultPermissionsRequest, void>({
-    method: HttpMethods.Put,
-    path: "/auth/apps/:appId/registration-defaults/permissions",
-  }),
-  replaceRoles: endpoint<ReplaceRegistrationDefaultRolesRequest, void>({
-    method: HttpMethods.Put,
-    path: "/auth/apps/:appId/registration-defaults/roles",
-  }),
+    get: endpoint<
+        GetRegistrationDefaultsRequest,
+        GetRegistrationDefaultsResponse
+    >({
+        method: HttpMethods.Get,
+        path: "/auth/apps/:appId/registration-defaults",
+    }),
+    replacePermissions: endpoint<
+        ReplaceRegistrationDefaultPermissionsRequest,
+        void
+    >({
+        method: HttpMethods.Put,
+        path: "/auth/apps/:appId/registration-defaults/permissions",
+    }),
+    replaceRoles: endpoint<ReplaceRegistrationDefaultRolesRequest, void>({
+        method: HttpMethods.Put,
+        path: "/auth/apps/:appId/registration-defaults/roles",
+    }),
 } as const;

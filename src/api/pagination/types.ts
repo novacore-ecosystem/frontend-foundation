@@ -12,13 +12,13 @@
  * zero-based indexing when building UI pagers against this contract.
  */
 export interface PaginatedResult<T> {
-  items: T[];
-  pageNumber: number;
-  pageSize: number;
-  totalCount: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
-  totalPages: number;
+    items: T[];
+    pageNumber: number;
+    pageSize: number;
+    totalCount: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+    totalPages: number;
 }
 
 /**
@@ -29,9 +29,9 @@ export interface PaginatedResult<T> {
  * `null` means there is nothing more to load.
  */
 export interface CursorPaginatedResult<T> {
-  items: T[];
-  nextCursor: string | null;
-  hasMore: boolean;
+    items: T[];
+    nextCursor: string | null;
+    hasMore: boolean;
 }
 
 /**
@@ -41,7 +41,7 @@ export interface CursorPaginatedResult<T> {
  * and must be within `[1, 200]`.
  */
 export const PAGINATION_DEFAULTS = {
-  page: 1,
-  pageSize: 20,
-  maxPageSize: 200,
+    page: 1,
+    pageSize: 20,
+    maxPageSize: 200,
 } as const;

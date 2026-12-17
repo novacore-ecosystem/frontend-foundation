@@ -15,7 +15,7 @@ import type { NotificationPush } from "./types";
  * `NotificationPush`'s doc comment in `./types`).
  */
 export interface NotificationHubEvents extends Record<string, unknown> {
-  ReceiveNotification: NotificationPush;
+    ReceiveNotification: NotificationPush;
 }
 
 /**
@@ -26,4 +26,6 @@ export interface NotificationHubEvents extends Record<string, unknown> {
  * per-domain hub; a consuming app opens one `GlobalHub` connection and
  * both hub definitions subscribe on it.
  */
-export const NotificationHub = hub<NotificationHubEvents>({ name: "GlobalHub" });
+export const NotificationHub = hub<NotificationHubEvents>({
+    name: "GlobalHub",
+});

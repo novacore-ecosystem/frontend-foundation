@@ -6,11 +6,15 @@ import type { ApiResponse } from "./types";
  * `ApiResponse<T>.Ok()` (no-arg) and `.NoContent()` factories produce
  * `success: true` responses with no payload.
  */
-export function isSuccessResponse<T>(response: ApiResponse<T>): response is ApiResponse<T> & { success: true } {
-  return response.success === true;
+export function isSuccessResponse<T>(
+    response: ApiResponse<T>,
+): response is ApiResponse<T> & { success: true } {
+    return response.success === true;
 }
 
 /** Narrows an {@link ApiResponse} to its failure branch (`success: false`). */
-export function isErrorResponse<T>(response: ApiResponse<T>): response is ApiResponse<T> & { success: false } {
-  return response.success === false;
+export function isErrorResponse<T>(
+    response: ApiResponse<T>,
+): response is ApiResponse<T> & { success: false } {
+    return response.success === false;
 }

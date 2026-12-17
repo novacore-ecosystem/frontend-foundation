@@ -19,12 +19,12 @@ export type NotificationStatus = "read" | "unread";
 
 /** A single notification as returned by the list/cursor feed. `description` is commonly absent on a list summary — many backends only populate it on a per-notification detail fetch (see `NotificationItem`'s own doc comment for the confirmed nova-wcm precedent). */
 export interface NotificationSummary {
-  id: string;
-  title: string;
-  description?: string;
-  createdAt: string;
-  status: NotificationStatus;
-  category?: string;
+    id: string;
+    title: string;
+    description?: string;
+    createdAt: string;
+    status: NotificationStatus;
+    category?: string;
 }
 
 /**
@@ -34,7 +34,9 @@ export interface NotificationSummary {
  * receives a `null`/missing `id` cannot dedupe or mark it read — treat it as a cue to refetch
  * the list rather than optimistically prepending it (see `frontend-next-shadcn`'s `useNotifications`).
  */
-export type NotificationPush = Omit<NotificationSummary, "id"> & { id: string | null };
+export type NotificationPush = Omit<NotificationSummary, "id"> & {
+    id: string | null;
+};
 
 /**
  * Cursor-pagination request for `NotificationEndpoints.list`. `cursor`
@@ -42,11 +44,11 @@ export type NotificationPush = Omit<NotificationSummary, "id"> & { id: string | 
  * backend's own default/maximum, if any, are not yet confirmed).
  */
 export interface NotificationListRequest {
-  cursor?: string;
-  limit?: number;
+    cursor?: string;
+    limit?: number;
 }
 
 /** Response of `NotificationEndpoints.getUnreadCount` — the backend-provided total, not a client-side approximation over whatever page happens to be loaded. */
 export interface NotificationUnreadCountResponse {
-  unreadCount: number;
+    unreadCount: number;
 }

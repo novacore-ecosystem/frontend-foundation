@@ -12,18 +12,18 @@ import type { HttpMethod } from "./types";
  * request object passed to `HttpClient.execute`.
  */
 export interface EndpointDefinition<TRequest = void, TResponse = unknown> {
-  readonly method: HttpMethod;
-  readonly path: string;
-  readonly __request?: TRequest;
-  readonly __response?: TResponse;
+    readonly method: HttpMethod;
+    readonly path: string;
+    readonly __request?: TRequest;
+    readonly __response?: TResponse;
 }
 
 /** Declares an {@link EndpointDefinition}. See the module doc comment for the route-param convention. */
 export function endpoint<TRequest = void, TResponse = unknown>(config: {
-  method: HttpMethod;
-  path: string;
+    method: HttpMethod;
+    path: string;
 }): EndpointDefinition<TRequest, TResponse> {
-  return { method: config.method, path: config.path };
+    return { method: config.method, path: config.path };
 }
 
 /**
@@ -34,17 +34,18 @@ export function endpoint<TRequest = void, TResponse = unknown>(config: {
  * public API.
  */
 export function resolveEndpointPath(
-  path: string,
-  request: Record<string, unknown> | undefined,
-): { path: string; remaining: Record<string, unknown> } {
-  const remaining: Record<string, unknown> = { ...request };
+    path: string,
+    request: Record<string, unknown> | undefined): { path: string; remaining: Record<string, unknown> } {
+    const remaining: Record<string, unknown> = { ...request };
 
-  const resolvedPath = path.replace(/:([a-zA-Z0-9_]+)/g, (token, key: string) => {
-    if (!(key in remaining)) return token;
-    const value = remaining[key];
-    delete remaining[key];
-    return encodeURIComponent(String(value));
-  });
+    const resolvedPath = path.replace(
+        /:([a-zA-Z0-9_]+)/g,
+        (token, key: string) => {
+            if (!(key in remaining)) return token;
+            const value = remaining[key];
+            delete remaining[key];
+            return encodeURIComponent(String(value));
+        });
 
-  return { path: resolvedPath, remaining };
+    return { path: resolvedPath, remaining };
 }

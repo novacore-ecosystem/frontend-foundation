@@ -14,11 +14,11 @@ import { validation } from "./validation";
  * compile error, not a silent drift.
  */
 export const en = {
-  common,
-  navigation,
-  admin,
-  auth,
-  validation,
-  errors,
-  permissions,
+    common,
+    navigation,
+    admin,
+    auth,
+    validation,
+    errors,
+    permissions,
 };

@@ -16,27 +16,27 @@
  * over the same underlying cookies.
  */
 export interface InitialAuthStateCookies {
-  /** The `AccessToken` cookie's raw JWT value, if present. */
-  accessToken?: string;
-  /** The `RefreshToken` cookie's raw value, if present. */
-  refreshToken?: string;
+    /** The `AccessToken` cookie's raw JWT value, if present. */
+    accessToken?: string;
+    /** The `RefreshToken` cookie's raw value, if present. */
+    refreshToken?: string;
 }
 
 /** The exact cookie names Auth's `CurrentUserService` sets/reads (`BuildingBlock.Web/CurrentUser/CurrentUserService.cs`) — read cookies by these names rather than hardcoding the strings per app. */
 export const AUTH_COOKIE_NAMES = {
-  accessToken: "AccessToken",
-  refreshToken: "RefreshToken",
+    accessToken: "AccessToken",
+    refreshToken: "RefreshToken",
 } as const;
 
 export interface InitialAuthState {
-  hasAccessToken: boolean;
-  hasRefreshToken: boolean;
-  /**
-   * True when a refresh should happen before the app trusts it has a valid session: no access
-   * token but a refresh token exists, or the access token is present but expired/undecodable.
-   * False for a true guest (neither cookie present) — there's nothing to refresh.
-   */
-  needsRefresh: boolean;
+    hasAccessToken: boolean;
+    hasRefreshToken: boolean;
+    /**
+     * True when a refresh should happen before the app trusts it has a valid session: no access
+     * token but a refresh token exists, or the access token is present but expired/undecodable.
+     * False for a true guest (neither cookie present) — there's nothing to refresh.
+     */
+    needsRefresh: boolean;
 }
 
 /**
@@ -45,32 +45,45 @@ export interface InitialAuthState {
  * Node-specific `Buffer` fallback is needed. Never throws; returns `null` for anything malformed,
  * which callers treat the same as "expired" (safest default).
  */
-function decodeJwtPayloadUnverified(token: string): Record<string, unknown> | null {
-  const segments = token.split(".");
-  if (segments.length !== 3) return null;
+function decodeJwtPayloadUnverified(
+    token: string,
+): Record<string, unknown> | null {
+    const segments = token.split(".");
+    if (segments.length !== 3) return null;
 
-  try {
-    const base64 = segments[1]!.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
-    return JSON.parse(atob(padded)) as Record<string, unknown>;
-  } catch {
-    return null;
-  }
+    try {
+        const base64 = segments[1]!.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+        return JSON.parse(atob(padded)) as Record<string, unknown>;
+    } catch {
+        return null;
+    }
 }
 
 function isAccessTokenExpired(accessToken: string): boolean {
-  const payload = decodeJwtPayloadUnverified(accessToken);
-  const exp = typeof payload?.exp === "number" ? payload.exp : undefined;
-  return exp === undefined || exp * 1000 <= Date.now();
+    const payload = decodeJwtPayloadUnverified(accessToken);
+    const exp = typeof payload?.exp === "number" ? payload.exp : undefined;
+    return exp === undefined || exp * 1000 <= Date.now();
 }
 
-export function buildInitialAuthState({ accessToken, refreshToken }: InitialAuthStateCookies): InitialAuthState {
-  const hasAccessToken = Boolean(accessToken);
-  const hasRefreshToken = Boolean(refreshToken);
+export function buildInitialAuthState({
+    accessToken,
+    refreshToken,
+}: InitialAuthStateCookies): InitialAuthState {
+    const hasAccessToken = Boolean(accessToken);
+    const hasRefreshToken = Boolean(refreshToken);
 
-  if (!hasAccessToken) {
-    return { hasAccessToken, hasRefreshToken, needsRefresh: hasRefreshToken };
-  }
+    if (!hasAccessToken) {
+        return {
+            hasAccessToken,
+            hasRefreshToken,
+            needsRefresh: hasRefreshToken,
+        };
+    }
 
-  return { hasAccessToken, hasRefreshToken, needsRefresh: isAccessTokenExpired(accessToken!) };
+    return {
+        hasAccessToken,
+        hasRefreshToken,
+        needsRefresh: isAccessTokenExpired(accessToken!),
+    };
 }

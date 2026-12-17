@@ -11,24 +11,25 @@
  * enum-to-wire-code mapping step is needed on the frontend side.
  */
 export const CriteriaOperators = {
-  Eq: "eq",
-  Ne: "ne",
-  Gt: "gt",
-  Gte: "gte",
-  Lt: "lt",
-  Lte: "lte",
-  Contains: "c",
-  StartsWith: "sw",
-  EndsWith: "ew",
-  In: "in",
-  NotIn: "nin",
-  Between: "between",
-  IsNull: "null",
-  IsNotNull: "notnull",
+    Eq: "eq",
+    Ne: "ne",
+    Gt: "gt",
+    Gte: "gte",
+    Lt: "lt",
+    Lte: "lte",
+    Contains: "c",
+    StartsWith: "sw",
+    EndsWith: "ew",
+    In: "in",
+    NotIn: "nin",
+    Between: "between",
+    IsNull: "null",
+    IsNotNull: "notnull",
 } as const satisfies Record<string, string>;
 
 /** A valid `CriteriaOperator` wire code, e.g. `"eq"` or `"sw"`. */
-export type CriteriaOperator = (typeof CriteriaOperators)[keyof typeof CriteriaOperators];
+export type CriteriaOperator =
+    (typeof CriteriaOperators)[keyof typeof CriteriaOperators];
 
 /**
  * Mirrors `NovaCore.BuildingBlock.Criteria.Requests.SortDirection`,
@@ -36,9 +37,10 @@ export type CriteriaOperator = (typeof CriteriaOperators)[keyof typeof CriteriaO
  * strings (`"asc"` / `"desc"`).
  */
 export const SortDirections = {
-  Asc: "asc",
-  Desc: "desc",
+    Asc: "asc",
+    Desc: "desc",
 } as const satisfies Record<string, string>;
 
 /** A valid `SortDirection` wire value: `"asc"` or `"desc"`. */
-export type SortDirection = (typeof SortDirections)[keyof typeof SortDirections];
+export type SortDirection =
+    (typeof SortDirections)[keyof typeof SortDirections];

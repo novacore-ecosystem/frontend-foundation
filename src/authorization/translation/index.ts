@@ -26,9 +26,9 @@ import { Permissions, type Permission } from "../permissions";
  * category-level fallback label instead of showing the raw identifier.
  */
 export interface PermissionDisplayInfo {
-  id: Permission;
-  displayName: string;
-  description?: string;
+    id: Permission;
+    displayName: string;
+    description?: string;
 }
 
 /**
@@ -44,13 +44,16 @@ export interface PermissionDisplayInfo {
  * appears in `PERMISSION_VALUES` has a corresponding category key —
  * verified by a drift-detection test, not just assumed.
  */
-export function getPermissionCategoryTranslationKey(permission: Permission | string): TranslationKey {
-  if (permission === Permissions.Root) return "permissions.root";
-  if (permission === Permissions.User) return "permissions.user";
+export function getPermissionCategoryTranslationKey(
+    permission: Permission | string,
+): TranslationKey {
+    if (permission === Permissions.Root) return "permissions.root";
+    if (permission === Permissions.User) return "permissions.user";
 
-  const separatorIndex = permission.indexOf(":");
-  const module = separatorIndex > 0 ? permission.slice(0, separatorIndex) : permission;
-  return `permissions.categories.${module}` as TranslationKey;
+    const separatorIndex = permission.indexOf(":");
+    const module =
+        separatorIndex > 0 ? permission.slice(0, separatorIndex) : permission;
+    return `permissions.categories.${module}` as TranslationKey;
 }
 
 /**
@@ -63,6 +66,8 @@ export function getPermissionCategoryTranslationKey(permission: Permission | str
  * permission {@link PermissionDisplayInfo} is available — never show
  * the raw identifier (`"order:view"`) directly in such UI.
  */
-export function translatePermissionCategory(permission: Permission | string, translate: Translator): string {
-  return translate(getPermissionCategoryTranslationKey(permission));
+export function translatePermissionCategory(
+    permission: Permission | string,
+    translate: Translator): string {
+    return translate(getPermissionCategoryTranslationKey(permission));
 }

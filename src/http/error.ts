@@ -7,29 +7,30 @@ import type { ValidationFieldError } from "../api/error";
  * mean the request never got a normal response at all.
  */
 export const HttpErrorKinds = {
-  Network: "network",
-  Timeout: "timeout",
-  Cancelled: "cancelled",
-  Api: "api",
-  Unknown: "unknown",
+    Network: "network",
+    Timeout: "timeout",
+    Cancelled: "cancelled",
+    Api: "api",
+    Unknown: "unknown",
 } as const satisfies Record<string, string>;
 
-export type HttpErrorKind = (typeof HttpErrorKinds)[keyof typeof HttpErrorKinds];
+export type HttpErrorKind =
+    (typeof HttpErrorKinds)[keyof typeof HttpErrorKinds];
 
 export interface HttpErrorInit {
-  kind: HttpErrorKind;
-  message: string;
-  /** HTTP status code, present only for {@link HttpErrorKinds.Api}. */
-  status?: number;
-  /** Backend error/message code, e.g. `ApiResponse.messageCode` — see `MessageCode` in `../api/error`. */
-  code?: string;
-  /** Raw `ApiResponse.details`, whatever shape the backend happened to send. */
-  details?: unknown;
-  /** Parsed per-field validation errors, when `details` matches that shape. See `ValidationFieldError`'s doc comment for the current backend-population caveat. */
-  validationErrors?: ValidationFieldError[];
-  requestId?: string;
-  /** The underlying transport error (an Axios error internally), kept only for logging/debugging — not part of the stable public contract. */
-  cause?: unknown;
+    kind: HttpErrorKind;
+    message: string;
+    /** HTTP status code, present only for {@link HttpErrorKinds.Api}. */
+    status?: number;
+    /** Backend error/message code, e.g. `ApiResponse.messageCode` — see `MessageCode` in `../api/error`. */
+    code?: string;
+    /** Raw `ApiResponse.details`, whatever shape the backend happened to send. */
+    details?: unknown;
+    /** Parsed per-field validation errors, when `details` matches that shape. See `ValidationFieldError`'s doc comment for the current backend-population caveat. */
+    validationErrors?: ValidationFieldError[];
+    requestId?: string;
+    /** The underlying transport error (an Axios error internally), kept only for logging/debugging — not part of the stable public contract. */
+    cause?: unknown;
 }
 
 /**
@@ -40,21 +41,23 @@ export interface HttpErrorInit {
  * `normalizeAxiosError`.
  */
 export class HttpError extends Error {
-  readonly kind: HttpErrorKind;
-  readonly status?: number;
-  readonly code?: string;
-  readonly details?: unknown;
-  readonly validationErrors?: ValidationFieldError[];
-  readonly requestId?: string;
+    readonly kind: HttpErrorKind;
+    readonly status?: number;
+    readonly code?: string;
+    readonly details?: unknown;
+    readonly validationErrors?: ValidationFieldError[];
+    readonly requestId?: string;
 
-  constructor(init: HttpErrorInit) {
-    super(init.message, init.cause !== undefined ? { cause: init.cause } : undefined);
-    this.name = "HttpError";
-    this.kind = init.kind;
-    this.status = init.status;
-    this.code = init.code;
-    this.details = init.details;
-    this.validationErrors = init.validationErrors;
-    this.requestId = init.requestId;
-  }
+    constructor(init: HttpErrorInit) {
+        super(
+            init.message,
+            init.cause !== undefined ? { cause: init.cause } : undefined);
+        this.name = "HttpError";
+        this.kind = init.kind;
+        this.status = init.status;
+        this.code = init.code;
+        this.details = init.details;
+        this.validationErrors = init.validationErrors;
+        this.requestId = init.requestId;
+    }
 }

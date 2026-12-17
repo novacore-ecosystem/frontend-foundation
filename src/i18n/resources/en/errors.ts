@@ -24,55 +24,57 @@
  * comment for the exact fallback chain.
  */
 export const errors = {
-  system: {
-    error: "Something went wrong. Please try again.",
-  },
-  validation: {
-    failed: "Validation failed",
-    invalidInput: "Invalid input",
-    requiredField: "Required field is missing",
-    invalidFormat: "Invalid format",
-    duplicateEntry: "This already exists",
-  },
-  client: {
-    badRequest: "Bad request",
-    notFound: "Resource not found",
-    conflict: "This conflicts with existing data",
-    tooManyRequests: "Too many requests — please try again later",
-  },
-  auth: {
-    invalidCredentials: "Invalid credentials",
-    tokenExpired: "Your session has expired",
-    invalidToken: "Your session is no longer valid. Please log in again.",
-    insufficientPermissions: "You don't have permission to perform this action",
-    unauthorized: "You are not authorized to perform this action",
-    forbidden: "Access is forbidden",
-    accountLocked: "This account has been locked. Please contact support.",
-    accountDisabled: "This account has been disabled.",
-    sessionExpired: "Your session has expired. Please log in again.",
-    emailNotVerified: "Please confirm your email before logging in.",
-    emailResendCooldown: "Please wait before requesting another email.",
-    verificationCodeLocked: "Too many invalid attempts. Please try again later.",
-  },
-  user: {
-    notFound: "User not found",
-  },
-  product: {
-    notFound: "Product not found",
-  },
-  order: {
-    notFound: "Order not found",
-  },
-  inventory: {
-    insufficientStock: "Insufficient stock available",
-  },
-  payment: {
-    failed: "Payment failed",
-  },
-  shipping: {
-    notFound: "Shipment not found",
-  },
-  generic: {
-    fallback: "An unexpected error occurred",
-  },
+    system: {
+        error: "Something went wrong. Please try again.",
+    },
+    validation: {
+        failed: "Validation failed",
+        invalidInput: "Invalid input",
+        requiredField: "Required field is missing",
+        invalidFormat: "Invalid format",
+        duplicateEntry: "This already exists",
+    },
+    client: {
+        badRequest: "Bad request",
+        notFound: "Resource not found",
+        conflict: "This conflicts with existing data",
+        tooManyRequests: "Too many requests — please try again later",
+    },
+    auth: {
+        invalidCredentials: "Invalid credentials",
+        tokenExpired: "Your session has expired",
+        invalidToken: "Your session is no longer valid. Please log in again.",
+        insufficientPermissions:
+            "You don't have permission to perform this action",
+        unauthorized: "You are not authorized to perform this action",
+        forbidden: "Access is forbidden",
+        accountLocked: "This account has been locked. Please contact support.",
+        accountDisabled: "This account has been disabled.",
+        sessionExpired: "Your session has expired. Please log in again.",
+        emailNotVerified: "Please confirm your email before logging in.",
+        emailResendCooldown: "Please wait before requesting another email.",
+        verificationCodeLocked:
+            "Too many invalid attempts. Please try again later.",
+    },
+    user: {
+        notFound: "User not found",
+    },
+    product: {
+        notFound: "Product not found",
+    },
+    order: {
+        notFound: "Order not found",
+    },
+    inventory: {
+        insufficientStock: "Insufficient stock available",
+    },
+    payment: {
+        failed: "Payment failed",
+    },
+    shipping: {
+        notFound: "Shipment not found",
+    },
+    generic: {
+        fallback: "An unexpected error occurred",
+    },
 };

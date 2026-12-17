@@ -8,5 +8,8 @@ import type { TenantBootstrapResponse } from "./types";
  * same as `AuthEndpoints`'s module doc comment describes; not a request field here either).
  */
 export const BootstrapEndpoints = {
-  get: endpoint<void, TenantBootstrapResponse>({ method: HttpMethods.Get, path: "/bootstrap" }),
+    get: endpoint<void, TenantBootstrapResponse>({
+        method: HttpMethods.Get,
+        path: "/bootstrap",
+    }),
 } as const;

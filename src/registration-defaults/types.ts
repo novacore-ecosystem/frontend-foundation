@@ -20,24 +20,24 @@
 
 /** The Role ids and Permission keys currently configured as registration defaults for one App (scoped to the caller's own Tenant). */
 export interface RegistrationDefaults {
-  roleIds: string[];
-  permissionKeys: string[];
+    roleIds: string[];
+    permissionKeys: string[];
 }
 
 export interface GetRegistrationDefaultsRequest {
-  appId: string;
+    appId: string;
 }
 
 export type GetRegistrationDefaultsResponse = RegistrationDefaults;
 
 /** Full-replace: `permissionKeys` becomes the entire set, not a delta. Pass `[]` to clear. */
 export interface ReplaceRegistrationDefaultPermissionsRequest {
-  appId: string;
-  permissionKeys: string[];
+    appId: string;
+    permissionKeys: string[];
 }
 
 /** Full-replace: `roleIds` becomes the entire set, not a delta. Pass `[]` to clear. */
 export interface ReplaceRegistrationDefaultRolesRequest {
-  appId: string;
-  roleIds: string[];
+    appId: string;
+    roleIds: string[];
 }

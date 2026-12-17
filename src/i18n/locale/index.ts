@@ -28,25 +28,40 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
 export interface LocaleMetadata {
-  code: Locale;
-  /** English display name, e.g. for use in developer tooling or as a fallback label. */
-  name: string;
-  /** The locale's own native display name, e.g. `"Tiếng Việt"` for `vi`. Prefer this in locale selectors. */
-  nativeName: string;
-  /** Text direction. All currently supported locales are left-to-right. */
-  direction: "ltr" | "rtl";
+    code: Locale;
+    /** English display name, e.g. for use in developer tooling or as a fallback label. */
+    name: string;
+    /** The locale's own native display name, e.g. `"Tiếng Việt"` for `vi`. Prefer this in locale selectors. */
+    nativeName: string;
+    /** Text direction. All currently supported locales are left-to-right. */
+    direction: "ltr" | "rtl";
 }
 
 /** Metadata for every supported locale, keyed by {@link Locale}. */
 export const LOCALE_METADATA: Record<Locale, LocaleMetadata> = {
-  en: { code: "en", name: "English", nativeName: "English", direction: "ltr" },
-  vi: { code: "vi", name: "Vietnamese", nativeName: "Tiếng Việt", direction: "ltr" },
-  "zh-CN": { code: "zh-CN", name: "Simplified Chinese", nativeName: "简体中文", direction: "ltr" },
+    en: {
+        code: "en",
+        name: "English",
+        nativeName: "English",
+        direction: "ltr",
+    },
+    vi: {
+        code: "vi",
+        name: "Vietnamese",
+        nativeName: "Tiếng Việt",
+        direction: "ltr",
+    },
+    "zh-CN": {
+        code: "zh-CN",
+        name: "Simplified Chinese",
+        nativeName: "简体中文",
+        direction: "ltr",
+    },
 };
 
 /** Returns true if `value` is exactly one of the supported locale codes. */
 export function isSupportedLocale(value: string): value is Locale {
-  return (SUPPORTED_LOCALES as readonly string[]).includes(value);
+    return (SUPPORTED_LOCALES as readonly string[]).includes(value);
 }
 
 /**
@@ -69,27 +84,29 @@ export function isSupportedLocale(value: string): value is Locale {
  *   garbage input) returns `null` — callers decide the fallback (see
  *   {@link resolveLocale}).
  */
-export function normalizeLocale(value: string | null | undefined): Locale | null {
-  if (value === null || value === undefined) return null;
-  const trimmed = value.trim();
-  if (trimmed.length === 0) return null;
+export function normalizeLocale(
+    value: string | null | undefined,
+): Locale | null {
+    if (value === null || value === undefined) return null;
+    const trimmed = value.trim();
+    if (trimmed.length === 0) return null;
 
-  if (isSupportedLocale(trimmed)) return trimmed;
+    if (isSupportedLocale(trimmed)) return trimmed;
 
-  const [rawLanguage, rawRegion] = trimmed.split(/[-_]/);
-  const language = rawLanguage?.toLowerCase();
-  const region = rawRegion?.toUpperCase();
+    const [rawLanguage, rawRegion] = trimmed.split(/[-_]/);
+    const language = rawLanguage?.toLowerCase();
+    const region = rawRegion?.toUpperCase();
 
-  if (language && region) {
-    const candidate = `${language}-${region}`;
-    if (isSupportedLocale(candidate)) return candidate;
-  }
+    if (language && region) {
+        const candidate = `${language}-${region}`;
+        if (isSupportedLocale(candidate)) return candidate;
+    }
 
-  if (language === "zh" && !region) return "zh-CN";
+    if (language === "zh" && !region) return "zh-CN";
 
-  if (language && isSupportedLocale(language)) return language as Locale;
+    if (language && isSupportedLocale(language)) return language as Locale;
 
-  return null;
+    return null;
 }
 
 /**
@@ -100,13 +117,15 @@ export function normalizeLocale(value: string | null | undefined): Locale | null
  * enters the system, so application code never has to reach for
  * `locale as Locale`.
  */
-export function resolveLocale(requested: string | null | undefined, fallback: Locale = DEFAULT_LOCALE): Locale {
-  return normalizeLocale(requested) ?? fallback;
+export function resolveLocale(
+    requested: string | null | undefined,
+    fallback: Locale = DEFAULT_LOCALE): Locale {
+    return normalizeLocale(requested) ?? fallback;
 }
 
 /** Returns the {@link LocaleMetadata} for a known {@link Locale}. */
 export function getLocaleMetadata(locale: Locale): LocaleMetadata {
-  return LOCALE_METADATA[locale];
+    return LOCALE_METADATA[locale];
 }
 
 /**
@@ -115,5 +134,5 @@ export function getLocaleMetadata(locale: Locale): LocaleMetadata {
  * without maintaining its own language list.
  */
 export function getSupportedLocales(): readonly LocaleMetadata[] {
-  return SUPPORTED_LOCALES.map((code) => LOCALE_METADATA[code]);
+    return SUPPORTED_LOCALES.map(code => LOCALE_METADATA[code]);
 }

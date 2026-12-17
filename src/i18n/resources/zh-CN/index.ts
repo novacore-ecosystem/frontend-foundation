@@ -9,11 +9,11 @@ import { validation } from "./validation";
 
 /** The Simplified Chinese translation resource. Shape-checked against `typeof en` — see `../en/index.ts`. */
 export const zhCN = {
-  common,
-  navigation,
-  admin,
-  auth,
-  validation,
-  errors,
-  permissions,
+    common,
+    navigation,
+    admin,
+    auth,
+    validation,
+    errors,
+    permissions,
 } as const satisfies typeof en;

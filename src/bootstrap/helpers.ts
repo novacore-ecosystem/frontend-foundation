@@ -9,12 +9,11 @@ import type { FeatureFlags, TenantBootstrap } from "./types";
  * (flag not present) counts as disabled unless `defaultValue` says otherwise.
  */
 export function isFeatureEnabled(
-  features: FeatureFlags | undefined,
-  key: string,
-  defaultValue = false,
-): boolean {
-  if (!features || !(key in features)) return defaultValue;
-  return Boolean(features[key]);
+    features: FeatureFlags | undefined,
+    key: string,
+    defaultValue = false): boolean {
+    if (!features || !(key in features)) return defaultValue;
+    return Boolean(features[key]);
 }
 
 /**
@@ -26,7 +25,7 @@ export function isFeatureEnabled(
  * `bootstrap.locale as Locale` at every use site.
  */
 export function resolveTenantLocale(bootstrap: TenantBootstrap): Locale {
-  return resolveLocale(bootstrap.locale);
+    return resolveLocale(bootstrap.locale);
 }
 
 /**
@@ -45,19 +44,21 @@ export function resolveTenantLocale(bootstrap: TenantBootstrap): Locale {
  * available through the same translator instance (see `docs/i18n.md`).
  */
 export function createTranslatorFromBootstrap(
-  bootstrap: TenantBootstrap,
-  options: Partial<Omit<CreateTranslatorOptions, "locale">> = {},
-): Translator {
-  const locale = resolveTenantLocale(bootstrap);
+    bootstrap: TenantBootstrap,
+    options: Partial<Omit<CreateTranslatorOptions, "locale">> = {}): Translator {
+    const locale = resolveTenantLocale(bootstrap);
 
-  return createTranslator(
-    {
-      tenant: bootstrap.translations?.tenant ? { [locale]: bootstrap.translations.tenant } : undefined,
-      application: bootstrap.translations?.application
-        ? { [locale]: bootstrap.translations.application }
-        : undefined,
-      fallback: bootstrap.translations?.fallback ? { [locale]: bootstrap.translations.fallback } : undefined,
-    },
-    { fallbackLocale: DEFAULT_LOCALE, ...options, locale },
-  );
+    return createTranslator(
+        {
+            tenant: bootstrap.translations?.tenant
+                ? { [locale]: bootstrap.translations.tenant }
+                : undefined,
+            application: bootstrap.translations?.application
+                ? { [locale]: bootstrap.translations.application }
+                : undefined,
+            fallback: bootstrap.translations?.fallback
+                ? { [locale]: bootstrap.translations.fallback }
+                : undefined,
+        },
+        { fallbackLocale: DEFAULT_LOCALE, ...options, locale });
 }

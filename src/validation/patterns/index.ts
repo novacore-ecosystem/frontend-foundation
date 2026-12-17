@@ -39,8 +39,10 @@
  */
 
 /** Mirrors `RegexPatterns.Email()`. `RegexOptions.Compiled | RegexOptions.IgnoreCase` -> the `i` flag. */
-export const EMAIL_PATTERN = "^((?!\\.)[\\w\\-_.]*[^.])(@\\w+)(\\.\\w+(\\.\\w+)?[^.\\W])$";
-export const EMAIL_REGEX = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/i;
+export const EMAIL_PATTERN =
+    "^((?!\\.)[\\w\\-_.]*[^.])(@\\w+)(\\.\\w+(\\.\\w+)?[^.\\W])$";
+export const EMAIL_REGEX =
+    /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/i;
 
 /** Mirrors `RegexPatterns.Slug()`. `RegexOptions.Compiled | RegexOptions.IgnoreCase` -> the `i` flag. See the divergence note above. */
 export const SLUG_PATTERN = "^[a-z0-9]+(?:-[a-z0-9]+)*$";

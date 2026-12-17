@@ -18,7 +18,8 @@ export type CriteriaScalarValue = string | number | boolean;
  * backend converts based on the field's declared type, not the JSON
  * shape, so there is no separate "date value" variant here.
  */
-export type CriteriaFilterValue = CriteriaScalarValue | CriteriaScalarValue[] | null;
+export type CriteriaFilterValue =
+    CriteriaScalarValue | CriteriaScalarValue[] | null;
 
 /**
  * Mirrors `NovaCore.BuildingBlock.Criteria.Requests.CriteriaFilter`
@@ -30,15 +31,15 @@ export type CriteriaFilterValue = CriteriaScalarValue | CriteriaScalarValue[] | 
  * entity. Do not restrict this type to a fixed set of field names.
  */
 export interface CriteriaFilter {
-  field: string;
-  operator: CriteriaOperator;
-  value?: CriteriaFilterValue;
+    field: string;
+    operator: CriteriaOperator;
+    value?: CriteriaFilterValue;
 }
 
 /** Mirrors `NovaCore.BuildingBlock.Criteria.Requests.CriteriaSort` (`CriteriaSort(string Field, SortDirection Direction)`). */
 export interface CriteriaSort {
-  field: string;
-  direction: SortDirection;
+    field: string;
+    direction: SortDirection;
 }
 
 /**
@@ -59,9 +60,9 @@ export interface CriteriaSort {
  * redefined here).
  */
 export interface CriteriaRequest {
-  keyword?: string;
-  filters?: CriteriaFilter[];
-  sorts?: CriteriaSort[];
-  page?: number;
-  pageSize?: number;
+    keyword?: string;
+    filters?: CriteriaFilter[];
+    sorts?: CriteriaSort[];
+    page?: number;
+    pageSize?: number;
 }

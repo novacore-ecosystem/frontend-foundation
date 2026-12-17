@@ -1,16 +1,28 @@
 import { PAGINATION_DEFAULTS } from "../pagination/types";
-import type { CriteriaFilter, CriteriaFilterValue, CriteriaRequest, CriteriaSort } from "./types";
+import type {
+    CriteriaFilter,
+    CriteriaFilterValue,
+    CriteriaRequest,
+    CriteriaSort,
+} from "./types";
 import type { CriteriaOperator, SortDirection } from "./operators";
 import { SortDirections } from "./operators";
 
 /** Builds a {@link CriteriaFilter} without hand-typing the operator's wire code. */
-export function criteriaFilter(field: string, operator: CriteriaOperator, value?: CriteriaFilterValue): CriteriaFilter {
-  return value === undefined ? { field, operator } : { field, operator, value };
+export function criteriaFilter(
+    field: string,
+    operator: CriteriaOperator,
+    value?: CriteriaFilterValue): CriteriaFilter {
+    return value === undefined
+        ? { field, operator }
+        : { field, operator, value };
 }
 
 /** Builds a {@link CriteriaSort}. Defaults to ascending, matching the backend's `SortDirection` default. */
-export function criteriaSort(field: string, direction: SortDirection = SortDirections.Asc): CriteriaSort {
-  return { field, direction };
+export function criteriaSort(
+    field: string,
+    direction: SortDirection = SortDirections.Asc): CriteriaSort {
+    return { field, direction };
 }
 
 /**
@@ -25,13 +37,15 @@ export function criteriaSort(field: string, direction: SortDirection = SortDirec
  * separate serialization step, because the backend has no bespoke query
  * grammar to encode into (see `CriteriaRequest`'s doc comment).
  */
-export function buildCriteriaRequest(input: CriteriaRequest = {}): Required<Omit<CriteriaRequest, "keyword">> &
-  Pick<CriteriaRequest, "keyword"> {
-  return {
-    keyword: input.keyword,
-    filters: input.filters ?? [],
-    sorts: input.sorts ?? [],
-    page: input.page ?? PAGINATION_DEFAULTS.page,
-    pageSize: input.pageSize ?? PAGINATION_DEFAULTS.pageSize,
-  };
+export function buildCriteriaRequest(
+    input: CriteriaRequest = {},
+): Required<Omit<CriteriaRequest, "keyword">> &
+    Pick<CriteriaRequest, "keyword"> {
+    return {
+        keyword: input.keyword,
+        filters: input.filters ?? [],
+        sorts: input.sorts ?? [],
+        page: input.page ?? PAGINATION_DEFAULTS.page,
+        pageSize: input.pageSize ?? PAGINATION_DEFAULTS.pageSize,
+    };
 }

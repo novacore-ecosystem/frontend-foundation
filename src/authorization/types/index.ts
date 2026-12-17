@@ -27,6 +27,6 @@
  * for the backend rejecting an unauthorized request.
  */
 export interface CurrentUserAuthorization {
-  roles: readonly string[];
-  permissions: readonly string[];
+    roles: readonly string[];
+    permissions: readonly string[];
 }

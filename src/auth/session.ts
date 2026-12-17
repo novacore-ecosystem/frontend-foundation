@@ -9,29 +9,36 @@ import type { AuthSession, LoginRequest } from "./types";
 export type AuthSessionStatus = "unknown" | "authenticated" | "unauthenticated";
 
 export interface AuthSessionState {
-  /** `unknown` until the first `login`/`refreshToken`/`restore` settles — lets a UI avoid flashing a guest state for a returning user. */
-  status: AuthSessionStatus;
-  session: AuthSession | null;
-  /** `true` while a `login`/`logout`/`refreshToken` call is in flight. */
-  loading: boolean;
-  /** Localized (via `translateError`) message of the most recent failure — never a raw backend code. */
-  error: string | null;
+    /** `unknown` until the first `login`/`refreshToken`/`restore` settles — lets a UI avoid flashing a guest state for a returning user. */
+    status: AuthSessionStatus;
+    session: AuthSession | null;
+    /** `true` while a `login`/`logout`/`refreshToken` call is in flight. */
+    loading: boolean;
+    /** Localized (via `translateError`) message of the most recent failure — never a raw backend code. */
+    error: string | null;
 }
 
 export type AuthSessionListener = (state: AuthSessionState) => void;
 
 export interface AuthSessionControllerOptions {
-  httpClient: HttpClient;
-  /** Read at failure time, so a locale/tenant-translation change is picked up without recreating the controller. */
-  getErrorTranslationOptions?: () => { locale?: Locale; tenantOverrides?: TranslationBundle };
-  /** Called after a successful `login`/`refreshToken` with the tenant's current Bootstrap Version (`null` for Root) — wire to `BootstrapRefreshCoordinator.refreshBootstrap`. */
-  onBootstrapVersion?: (version: number | null) => void;
+    httpClient: HttpClient;
+    /** Read at failure time, so a locale/tenant-translation change is picked up without recreating the controller. */
+    getErrorTranslationOptions?: () => {
+        locale?: Locale;
+        tenantOverrides?: TranslationBundle;
+    };
+    /** Called after a successful `login`/`refreshToken` with the tenant's current Bootstrap Version (`null` for Root) — wire to `BootstrapRefreshCoordinator.refreshBootstrap`. */
+    onBootstrapVersion?: (version: number | null) => void;
 }
 
-function toTranslatableError(err: unknown): { messageCode?: string | null; message?: string } {
-  if (err instanceof HttpError) return { messageCode: err.code, message: err.message };
-  if (err instanceof Error) return { message: err.message };
-  return { message: String(err) };
+function toTranslatableError(err: unknown): {
+    messageCode?: string | null;
+    message?: string;
+} {
+    if (err instanceof HttpError)
+        return { messageCode: err.code, message: err.message };
+    if (err instanceof Error) return { message: err.message };
+    return { message: String(err) };
 }
 
 /**
@@ -46,113 +53,133 @@ function toTranslatableError(err: unknown): { messageCode?: string | null; messa
  * `X-Tenant-Client-Key`/`X-App-Key` default headers — see `AuthEndpoints`'s module doc comment.
  */
 export class AuthSessionController {
-  private state: AuthSessionState = { status: "unknown", session: null, loading: false, error: null };
-  private readonly listeners = new Set<AuthSessionListener>();
-
-  constructor(private readonly options: AuthSessionControllerOptions) {}
-
-  /** Stable between changes (a new object only when state actually changes) — safe for `useSyncExternalStore`. */
-  readonly getState = (): AuthSessionState => this.state;
-
-  readonly subscribe = (listener: AuthSessionListener): (() => void) => {
-    this.listeners.add(listener);
-    return () => {
-      this.listeners.delete(listener);
+    private state: AuthSessionState = {
+        status: "unknown",
+        session: null,
+        loading: false,
+        error: null,
     };
-  };
+    private readonly listeners = new Set<AuthSessionListener>();
 
-  private setState(patch: Partial<AuthSessionState>): void {
-    this.state = { ...this.state, ...patch };
-    for (const listener of this.listeners) listener(this.state);
-  }
+    constructor(private readonly options: AuthSessionControllerOptions) {}
 
-  private fail(err: unknown): void {
-    const { getErrorTranslationOptions } = this.options;
-    this.setState({ error: translateError(toTranslatableError(err), getErrorTranslationOptions?.()) });
-  }
+    /** Stable between changes (a new object only when state actually changes) — safe for `useSyncExternalStore`. */
+    readonly getState = (): AuthSessionState => this.state;
 
-  private async loadSession(): Promise<AuthSession> {
-    const user = await this.options.httpClient.execute(UserEndpoints.getMe);
-    const session: AuthSession = { user };
-    this.setState({ status: "authenticated", session });
-    return session;
-  }
+    readonly subscribe = (listener: AuthSessionListener): (() => void) => {
+        this.listeners.add(listener);
+        return () => {
+            this.listeners.delete(listener);
+        };
+    };
 
-  clearError(): void {
-    this.setState({ error: null });
-  }
-
-  async login(request: LoginRequest): Promise<AuthSession | null> {
-    this.setState({ loading: true, error: null });
-    try {
-      const { version } = await this.options.httpClient.execute(AuthEndpoints.login, request);
-      this.options.onBootstrapVersion?.(version);
-      return await this.loadSession();
-    } catch (err) {
-      this.fail(err);
-      return null;
-    } finally {
-      this.setState({ loading: false });
+    private setState(patch: Partial<AuthSessionState>): void {
+        this.state = { ...this.state, ...patch };
+        for (const listener of this.listeners) listener(this.state);
     }
-  }
 
-  /** Resolves `true` on success (including "already logged out"), `false` on failure — check `error`. */
-  async logout(): Promise<boolean> {
-    this.setState({ loading: true, error: null });
-    try {
-      await this.options.httpClient.execute(AuthEndpoints.logout);
-      this.setState({ status: "unauthenticated", session: null });
-      return true;
-    } catch (err) {
-      this.fail(err);
-      return false;
-    } finally {
-      this.setState({ loading: false });
+    private fail(err: unknown): void {
+        const { getErrorTranslationOptions } = this.options;
+        this.setState({
+            error: translateError(
+                toTranslatableError(err),
+                getErrorTranslationOptions?.()),
+        });
     }
-  }
 
-  /** Refreshes the cookie pair then loads the profile. Never throws; a failure resolves the session to signed-out. */
-  async refreshToken(): Promise<AuthSession | null> {
-    this.setState({ loading: true, error: null });
-    try {
-      const { version } = await this.options.httpClient.execute(AuthEndpoints.refreshToken);
-      this.options.onBootstrapVersion?.(version);
-      return await this.loadSession();
-    } catch {
-      this.setState({ status: "unauthenticated", session: null });
-      return null;
-    } finally {
-      this.setState({ loading: false });
+    private async loadSession(): Promise<AuthSession> {
+        const user = await this.options.httpClient.execute(UserEndpoints.getMe);
+        const session: AuthSession = { user };
+        this.setState({ status: "authenticated", session });
+        return session;
     }
-  }
 
-  /** Marks a known guest (no auth cookies at all) as signed-out without any network call. */
-  markGuest(): void {
-    if (this.state.status === "unknown") this.setState({ status: "unauthenticated" });
-  }
+    clearError(): void {
+        this.setState({ error: null });
+    }
 
-  /**
-   * Resumes a session on page load from the cookie hint (`buildInitialAuthState`): no cookies at
-   * all -> guest with no network call; an expired/absent access token -> refresh first; otherwise
-   * just load the profile (no token rotation on every page view).
-   */
-  async restore(hint: { hasAccessToken: boolean; hasRefreshToken: boolean; needsRefresh: boolean }): Promise<void> {
-    if (!hint.hasAccessToken && !hint.hasRefreshToken) {
-      this.markGuest();
-      return;
+    async login(request: LoginRequest): Promise<AuthSession | null> {
+        this.setState({ loading: true, error: null });
+        try {
+            const { version } = await this.options.httpClient.execute(
+                AuthEndpoints.login,
+                request);
+            this.options.onBootstrapVersion?.(version);
+            return await this.loadSession();
+        } catch (err) {
+            this.fail(err);
+            return null;
+        } finally {
+            this.setState({ loading: false });
+        }
     }
-    if (hint.needsRefresh) {
-      await this.refreshToken();
-      return;
+
+    /** Resolves `true` on success (including "already logged out"), `false` on failure — check `error`. */
+    async logout(): Promise<boolean> {
+        this.setState({ loading: true, error: null });
+        try {
+            await this.options.httpClient.execute(AuthEndpoints.logout);
+            this.setState({ status: "unauthenticated", session: null });
+            return true;
+        } catch (err) {
+            this.fail(err);
+            return false;
+        } finally {
+            this.setState({ loading: false });
+        }
     }
-    try {
-      await this.loadSession();
-    } catch {
-      this.setState({ status: "unauthenticated", session: null });
+
+    /** Refreshes the cookie pair then loads the profile. Never throws; a failure resolves the session to signed-out. */
+    async refreshToken(): Promise<AuthSession | null> {
+        this.setState({ loading: true, error: null });
+        try {
+            const { version } = await this.options.httpClient.execute(
+                AuthEndpoints.refreshToken,
+            );
+            this.options.onBootstrapVersion?.(version);
+            return await this.loadSession();
+        } catch {
+            this.setState({ status: "unauthenticated", session: null });
+            return null;
+        } finally {
+            this.setState({ loading: false });
+        }
     }
-  }
+
+    /** Marks a known guest (no auth cookies at all) as signed-out without any network call. */
+    markGuest(): void {
+        if (this.state.status === "unknown")
+            this.setState({ status: "unauthenticated" });
+    }
+
+    /**
+     * Resumes a session on page load from the cookie hint (`buildInitialAuthState`): no cookies at
+     * all -> guest with no network call; an expired/absent access token -> refresh first; otherwise
+     * just load the profile (no token rotation on every page view).
+     */
+    async restore(hint: {
+        hasAccessToken: boolean;
+        hasRefreshToken: boolean;
+        needsRefresh: boolean;
+    }): Promise<void> {
+        if (!hint.hasAccessToken && !hint.hasRefreshToken) {
+            this.markGuest();
+            return;
+        }
+        if (hint.needsRefresh) {
+            await this.refreshToken();
+            return;
+        }
+        try {
+            await this.loadSession();
+        } catch {
+            this.setState({ status: "unauthenticated", session: null });
+        }
+    }
 }
 
-export function createAuthSessionController(options: AuthSessionControllerOptions): AuthSessionController {
-  return new AuthSessionController(options);
+export function createAuthSessionController(
+    options: AuthSessionControllerOptions,
+): AuthSessionController {
+    return new AuthSessionController(options);
 }

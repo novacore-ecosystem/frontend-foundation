@@ -19,6 +19,6 @@
  * once that gap is closed.
  */
 export interface ValidationFieldError {
-  propertyName: string;
-  errorMessage: string;
+    propertyName: string;
+    errorMessage: string;
 }

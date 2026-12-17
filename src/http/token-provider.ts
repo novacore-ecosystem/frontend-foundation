@@ -7,13 +7,13 @@
  * consuming application supplies its own implementation.
  */
 export interface TokenProvider {
-  /** Returns the current access token, or `null` if unauthenticated. */
-  getAccessToken(): string | null | Promise<string | null>;
-  /**
-   * Called after a request fails due to an expired/invalid token (HTTP
-   * 401) to obtain a fresh token before retrying once. Optional — omit
-   * if the application doesn't support token refresh; the failing
-   * request/error is then surfaced to the caller as-is.
-   */
-  refreshAccessToken?(): string | null | Promise<string | null>;
+    /** Returns the current access token, or `null` if unauthenticated. */
+    getAccessToken(): string | null | Promise<string | null>;
+    /**
+     * Called after a request fails due to an expired/invalid token (HTTP
+     * 401) to obtain a fresh token before retrying once. Optional — omit
+     * if the application doesn't support token refresh; the failing
+     * request/error is then surfaced to the caller as-is.
+     */
+    refreshAccessToken?(): string | null | Promise<string | null>;
 }

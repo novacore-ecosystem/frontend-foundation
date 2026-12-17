@@ -11,8 +11,12 @@ import type { en } from "../resources/en";
  * for the compiler to handle directly.
  */
 export type DotPath<T> = T extends string
-  ? never
-  : { [K in keyof T & string]: T[K] extends string ? K : `${K}.${DotPath<T[K]>}` }[keyof T & string];
+    ? never
+    : {
+        [K in keyof T & string]: T[K] extends string
+            ? K
+            : `${K}.${DotPath<T[K]>}`;
+    }[keyof T & string];
 
 /**
  * Every translation key defined in this package's own resources

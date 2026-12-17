@@ -16,10 +16,10 @@
  * `../error/types.ts` for the important caveat about validation errors).
  */
 export interface ApiResponse<T = unknown> {
-  success: boolean;
-  message: string;
-  /** String error/message code, e.g. `"001"`, `"700"`. See `MessageCode` in `../error`. */
-  messageCode?: string | null;
-  data?: T | null;
-  details?: unknown | null;
+    success: boolean;
+    message: string;
+    /** String error/message code, e.g. `"001"`, `"700"`. See `MessageCode` in `../error`. */
+    messageCode?: string | null;
+    data?: T | null;
+    details?: unknown | null;
 }

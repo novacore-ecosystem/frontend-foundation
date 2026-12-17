@@ -2,7 +2,7 @@ import type { TenantBootstrap } from "./types";
 
 /** The one thing `BootstrapStorage`/`BootstrapRefreshCoordinator` actually need from a Bootstrap payload. */
 export interface VersionedBootstrap {
-  version: number;
+    version: number;
 }
 
 /**
@@ -15,9 +15,11 @@ export interface VersionedBootstrap {
  * so it works equally well with that generic contract or with the real backend wire shape,
  * `TenantBootstrapResponse` (`./types`) — see that type's doc comment for why they're separate.
  */
-export interface BootstrapStorage<T extends VersionedBootstrap = TenantBootstrap> {
-  /** The locally-cached Bootstrap, or `null` if none has been persisted yet. */
-  get(): T | null;
-  set(bootstrap: T): void;
-  clear(): void;
+export interface BootstrapStorage<
+    T extends VersionedBootstrap = TenantBootstrap,
+> {
+    /** The locally-cached Bootstrap, or `null` if none has been persisted yet. */
+    get(): T | null;
+    set(bootstrap: T): void;
+    clear(): void;
 }
