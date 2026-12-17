@@ -1,213 +1,131 @@
 import { describe, expect, it } from "vitest";
 import {
-    ERROR_DEFINITIONS,
-    getErrorDefinition,
-    getErrorMessageKey,
+    defineErrorCatalog,
+    GlobalErrorCodes,
     translateError,
 } from "../../src/errors";
-import { MessageCode } from "../../src/api/error";
+import { HttpError } from "../../src/http";
+import { createTranslator, TRANSLATION_RESOURCES } from "../../src/i18n";
+import type { TranslationBundle, TranslationDictionary } from "../../src/i18n";
 
-describe("ERROR_DEFINITIONS / getErrorDefinition", () => {
-    it("maps a known code to its definition", () => {
-        const definition = getErrorDefinition(MessageCode.UserNotFound);
-        expect(definition?.messageKey).toBe("errors.user.notFound");
-        expect(definition?.defaultMessage).toBe("User not found");
+const apiError = (code: string, message = "raw", details?: unknown) =>
+    new HttpError({ kind: "api", status: 400, code, message, details });
+
+const catalog = defineErrorCatalog({
+    codes: {
+        OutOfStock: {
+            code: "INV-0012",
+            messages: { vi: "Hết hàng rồi", en: "Out of stock" },
+        },
+    },
+    override: {
+        InvalidCredentials: { vi: "Sai tài khoản hoặc mật khẩu nha" },
+    },
+});
+
+function t(
+    locale: string,
+    overrides?: TranslationDictionary,
+    extra: TranslationBundle = {},
+) {
+    return createTranslator(
+        {
+            overrides,
+            layers: [extra, catalog.messages, TRANSLATION_RESOURCES],
+        },
+        { locale, fallbackLocale: "en" },
+    );
+}
+
+describe("defineErrorCatalog", () => {
+    it("exposes global and app codes as constants", () => {
+        expect(catalog.codes.NotFound).toBe("SYS-0201");
+        expect(catalog.codes.OutOfStock).toBe("INV-0012");
     });
 
-    it("returns undefined for a code not in the representative subset", () => {
-        expect(
-            getErrorDefinition(MessageCode.CouponUsageLimitReached),
-        ).toBeUndefined();
+    it("matches thrown errors and response bodies by name", () => {
+        expect(catalog.is(apiError("INV-0012"), "OutOfStock")).toBe(true);
+        expect(catalog.is({ messageCode: "SYS-0201" }, "NotFound")).toBe(true);
+        expect(catalog.is(new Error("x"), "NotFound")).toBe(false);
     });
 
-    it("getErrorMessageKey is a convenience accessor for the same lookup", () => {
-        expect(getErrorMessageKey(MessageCode.ValidationFailed)).toBe(
-            "errors.validation.failed",
-        );
-        expect(getErrorMessageKey("999")).toBeUndefined();
+    it("rejects a code value used twice", () => {
+        const messages = { en: "x" };
+        expect(() =>
+            defineErrorCatalog({
+                codes: {
+                    A: { code: "X-1", messages },
+                    B: { code: "X-1", messages },
+                },
+            }),
+        ).toThrow(/both "A" and "B"/);
     });
 
-    it("has no duplicate codes", () => {
-        const codes = ERROR_DEFINITIONS.map(d => d.code);
-        expect(new Set(codes).size).toBe(codes.length);
-    });
-
-    it("covers the full AuthN/AuthZ (300-399) range, per this module's own doc comment", () => {
-        const authCodes = [
-            MessageCode.InvalidCredentials,
-            MessageCode.TokenExpired,
-            MessageCode.InvalidToken,
-            MessageCode.InsufficientPermissions,
-            MessageCode.Unauthorized,
-            MessageCode.Forbidden,
-            MessageCode.AccountLocked,
-            MessageCode.AccountDisabled,
-            MessageCode.SessionExpired,
-        ];
-        for (const code of authCodes) {
-            expect(getErrorDefinition(code)).toBeDefined();
-        }
+    it("rejects an app code that reuses a global value", () => {
+        expect(() =>
+            defineErrorCatalog({
+                codes: {
+                    Mine: { code: "SYS-0201", messages: { en: "x" } },
+                },
+            }),
+        ).toThrow(/NotFound/);
     });
 });
 
 describe("translateError", () => {
-    it("resolves a known code to its English message by default", () => {
-        const message = translateError({
-            messageCode: MessageCode.UserNotFound,
-            message: "User not found",
-        });
-        expect(message).toBe("User not found");
+    it("has a text for every global code in every shipped locale", () => {
+        for (const locale of ["en", "vi", "zh-CN"])
+            for (const code of Object.values(GlobalErrorCodes)) {
+                const key = `errors.${code}`;
+                expect(t(locale)(key)).not.toBe(key);
+            }
     });
 
-    it("resolves a known code in Vietnamese", () => {
-        const message = translateError(
-            {
-                messageCode: MessageCode.UserNotFound,
-                message: "User not found",
-            },
-            { locale: "vi" },
+    it("uses the app text for an app code", () => {
+        expect(translateError(apiError("INV-0012"), t("vi"))).toBe(
+            "Hết hàng rồi",
         );
-        expect(message).toBe("Không tìm thấy người dùng");
     });
 
-    it("resolves a known code in Simplified Chinese", () => {
-        const message = translateError(
-            {
-                messageCode: MessageCode.OrderNotFound,
-                message: "Order not found",
-            },
-            { locale: "zh-CN" },
+    it("prefers the app wording of a global code, per locale", () => {
+        const error = apiError("SYS-0300");
+        expect(translateError(error, t("vi"))).toBe(
+            "Sai tài khoản hoặc mật khẩu nha",
         );
-        expect(message).toBe("未找到订单");
+        expect(translateError(error, t("en"))).toBe("Invalid credentials");
     });
 
-    it("resolves the newly completed AuthN/AuthZ codes (account locked/disabled, invalid token, insufficient permissions)", () => {
-        expect(
-            translateError({
-                messageCode: MessageCode.AccountLocked,
-                message: "",
-            }),
-        ).toBe("This account has been locked. Please contact support.");
-        expect(
-            translateError(
-                { messageCode: MessageCode.AccountDisabled, message: "" },
-                { locale: "vi" },
-            ),
-        ).toBe("Tài khoản này đã bị vô hiệu hóa.");
-        expect(
-            translateError(
-                { messageCode: MessageCode.InvalidToken, message: "" },
-                { locale: "zh-CN" },
-            ),
-        ).toBe("会话已失效，请重新登录。");
-        expect(
-            translateError({
-                messageCode: MessageCode.InsufficientPermissions,
-                message: "",
-            }),
-        ).toBe("You don't have permission to perform this action");
-    });
-
-    it("applies a tenant override for a known code", () => {
-        const message = translateError(
-            {
-                messageCode: MessageCode.UserNotFound,
-                message: "User not found",
-            },
-            {
-                locale: "en",
-                tenantOverrides: {
-                    en: {
-                        errors: { user: { notFound: "Custom: no such user" } },
-                    },
-                },
-            },
+    it("lets a runtime override win over the app", () => {
+        const overrides = { errors: { "INV-0012": "Kho hết mất rồi" } };
+        expect(translateError(apiError("INV-0012"), t("vi", overrides))).toBe(
+            "Kho hết mất rồi",
         );
-        expect(message).toBe("Custom: no such user");
     });
 
-    it("tenant override takes priority over the platform translation", () => {
-        const message = translateError(
-            {
-                messageCode: MessageCode.ValidationFailed,
-                message: "Validation failed",
-            },
-            {
-                locale: "vi",
-                tenantOverrides: {
-                    vi: {
-                        errors: {
-                            validation: { failed: "Ghi đè: xác thực lỗi" },
-                        },
-                    },
-                },
-            },
+    it("interpolates scalar details", () => {
+        const extra = {
+            vi: { "errors.SYS-0204": "Thử lại sau {{retryAfterSeconds}} giây" },
+        };
+        const error = apiError("SYS-0204", "raw", { retryAfterSeconds: 15 });
+        expect(translateError(error, t("vi", undefined, extra))).toBe(
+            "Thử lại sau 15 giây",
         );
-        expect(message).toBe("Ghi đè: xác thực lỗi");
     });
 
-    it("falls back to the backend-provided message for a code outside the representative subset", () => {
-        const message = translateError({
-            messageCode: MessageCode.CouponUsageLimitReached,
-            message: "Coupon usage limit reached",
-        });
-        expect(message).toBe("Coupon usage limit reached");
-    });
-
-    it("falls back to a generic localized message when there is no definition and no backend message", () => {
-        const message = translateError(
-            { messageCode: MessageCode.CouponUsageLimitReached, message: "" },
-            { locale: "vi" },
+    it("falls back to the backend message for an unknown code", () => {
+        expect(translateError(apiError("ZZ-1", "Backend says"), t("vi"))).toBe(
+            "Backend says",
         );
-        expect(message).toBe("Đã xảy ra lỗi không mong muốn");
     });
 
-    it("falls back to the backend message when there is no messageCode at all", () => {
-        const message = translateError({ message: "Some raw backend message" });
-        expect(message).toBe("Some raw backend message");
+    it("describes transport failures", () => {
+        const error = new HttpError({ kind: "network", message: "ECONN" });
+        expect(translateError(error, t("en"))).toMatch(/Cannot reach/);
     });
 
-    it("never exposes the raw error code by default (non-debug mode)", () => {
-        const message = translateError({
-            messageCode: "9999-unknown",
-            message: "",
-        });
-        expect(message).not.toContain("9999-unknown");
-    });
-
-    it("exposes the raw code only when debug is explicitly enabled and no other text is available", () => {
-        const message = translateError(
-            { messageCode: "9999-unknown", message: "" },
-            { debug: true, locale: "en" },
+    it("never shows the message of a non-API exception", () => {
+        expect(translateError(new TypeError("x is null"), t("en"))).toBe(
+            "An unexpected error occurred",
         );
-        // "errors.generic.fallback" resolves before code exposure, so debug mode is the last resort only
-        // when even the generic fallback can't resolve -- verify debug doesn't break the normal case:
-        expect(message).toBe("An unexpected error occurred");
-    });
-
-    it("supports interpolation values for a message with placeholders", () => {
-        // No shipped error message currently has a placeholder, but the plumbing (values) must not throw.
-        const message = translateError(
-            {
-                messageCode: MessageCode.UserNotFound,
-                message: "User not found",
-            },
-            { values: { id: "abc" } },
-        );
-        expect(message).toBe("User not found");
-    });
-
-    it("falls back from an incomplete locale to DEFAULT_LOCALE automatically", () => {
-        // Simulate a locale with no platform resource at all by passing an unsupported string;
-        // translateError still defaults its internal Locale-typed param, so this checks the
-        // fallbackLocale wiring using a supported locale with a tenant gap instead.
-        const message = translateError(
-            {
-                messageCode: MessageCode.UserNotFound,
-                message: "User not found",
-            },
-            { locale: "vi", tenantOverrides: {} },
-        );
-        expect(message).toBe("Không tìm thấy người dùng");
     });
 });
