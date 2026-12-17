@@ -31,7 +31,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "format": "prettier --write src tests && eslint -c eslint.format.config.mjs --fix src"
   },
   "keywords": [
     "novacore",
@@ -45,13 +46,17 @@
   "private": true,
   "packageManager": "pnpm@10.15.0",
   "devDependencies": {
+    "@stylistic/eslint-plugin": "^4.4.1",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
     "tsup": "^8.3.5",
     "typescript": "^5.7.3",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^2.1.8"
   },
   "dependencies": {
-    "libphonenumber-js": "^1.13.10",
+    "@microsoft/signalr": "^8.0.7",
     "axios": "^1.7.9",
-    "@microsoft/signalr": "^8.0.7"
+    "libphonenumber-js": "^1.13.10"
   }
 }
