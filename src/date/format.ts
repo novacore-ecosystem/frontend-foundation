@@ -2,13 +2,12 @@ import { parseDateInput } from "./parse";
 import type { DateInput } from "./types";
 
 export interface FormatDateOptions extends Intl.DateTimeFormatOptions {
-    /** BCP 47 locale tag. Defaults to the runtime's default locale when omitted. */
+    /** BCP 47 locale tag */
     locale?: string;
 }
 
 /**
- * Formats a date-only value using `Intl.DateTimeFormat`.
- * Defaults to `dateStyle: "medium"` when no formatting options are given.
+ * Formats a date-only value using `Intl.DateTimeFormat`
  */
 export function formatDate(
     input: DateInput,
@@ -22,9 +21,7 @@ export function formatDate(
 }
 
 /**
- * Formats a date and time value using `Intl.DateTimeFormat`.
- * Defaults to `dateStyle: "medium"` + `timeStyle: "short"` when no
- * formatting options are given.
+ * Formats a date and time value using `Intl.DateTimeFormat`
  */
 export function formatDateTime(
     input: DateInput,

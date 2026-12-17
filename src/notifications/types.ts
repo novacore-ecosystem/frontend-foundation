@@ -3,7 +3,9 @@ export interface NotificationItem {
     id: string;
     /** Business category */
     category: string;
-    /** Type inside the category */
+    /**
+     * Type inside the category
+     */
     type: string;
     /** Headline */
     title: string;
@@ -21,7 +23,9 @@ export interface NotificationItem {
     readAt: string | null;
 }
 
-/** Live push; a dispatch without a stored entry has no id */
+/**
+ * Live push
+ */
 export type NotificationPush = Partial<NotificationItem> & {
     id?: string | null;
 };

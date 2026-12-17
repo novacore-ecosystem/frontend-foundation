@@ -6,7 +6,7 @@ import { errors } from "./errors";
 import { navigation } from "./navigation";
 import { validation } from "./validation";
 
-/** The Vietnamese translation resource. Shape-checked against `typeof en` — see `../en/index.ts`. */
+/** The Vietnamese translation resource */
 export const vi = {
     common,
     navigation,

@@ -1,4 +1,4 @@
-/** Framework-agnostic connection state, mapped from SignalR's `HubConnectionState` in `client.ts` — never exposed to consumers directly. */
+/** Framework-agnostic connection state, mapped from SignalR's `HubConnectionState` in `client.ts` */
 export const RealtimeConnectionStates = {
     Disconnected: "disconnected",
     Connecting: "connecting",

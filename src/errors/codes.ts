@@ -1,6 +1,4 @@
-/**
- * Codes every service can answer with.
- */
+/** Codes every service can answer with */
 export const GlobalErrorCodes = {
     SystemError: "SYS-0008",
     ServiceUnavailable: "SYS-0009",

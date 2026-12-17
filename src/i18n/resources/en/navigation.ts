@@ -1,4 +1,4 @@
-/** Cross-application navigation terminology — the handful of nav items every admin surface has. */
+/** Cross-application navigation terminology */
 export const navigation = {
     home: "Home",
     dashboard: "Dashboard",

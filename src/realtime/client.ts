@@ -54,7 +54,9 @@ function mapConnectionState(
     }
 }
 
-/** Wraps a plain delay list as SignalR's `IRetryPolicy` — the only place this module touches that SignalR-specific interface. */
+/**
+ * Wraps a plain delay list as SignalR's `IRetryPolicy`
+ */
 class DelayListRetryPolicy implements IRetryPolicy {
     constructor(private readonly delaysMs: readonly number[]) {}
 
@@ -68,10 +70,7 @@ class DelayListRetryPolicy implements IRetryPolicy {
 }
 
 /**
- * Framework-agnostic realtime client. Owns exactly one SignalR
- * `HubConnection` (never exposed publicly) per `RealtimeClient` and
- * normalizes every state transition, error, and event into this
- * package's own types — see the phase spec, `#22`-`#41`.
+ * Framework-agnostic realtime client
  */
 export class RealtimeClient {
     private readonly connection: HubConnection;
@@ -120,12 +119,14 @@ export class RealtimeClient {
         return token ?? "";
     }
 
-    /** The current normalized connection state, read live from the underlying connection. */
+    /** The current normalized connection state, read live from the underlying connection */
     get state(): RealtimeConnectionState {
         return mapConnectionState(this.connection.state);
     }
 
-    /** Idempotent and concurrency-safe: repeated calls while connecting/connected share the same in-flight attempt rather than opening duplicate connections. */
+    /**
+     * Idempotent and concurrency-safe
+     */
     async connect(): Promise<void> {
         if (this.connection.state === HubConnectionState.Connected) return;
         if (this.connectPromise) return this.connectPromise;
@@ -151,7 +152,9 @@ export class RealtimeClient {
         return this.connectPromise;
     }
 
-    /** Idempotent and concurrency-safe: a no-op when already disconnected. */
+    /**
+     * Idempotent and concurrency-safe
+     */
     async disconnect(): Promise<void> {
         if (this.connection.state === HubConnectionState.Disconnected) return;
         if (this.disconnectPromise) return this.disconnectPromise;
@@ -163,7 +166,9 @@ export class RealtimeClient {
         return this.disconnectPromise;
     }
 
-    /** Subscribes to a hub event by name. Consumers never call `HubConnection.on` directly. */
+    /**
+     * Subscribes to a hub event by name
+     */
     subscribe<TPayload = unknown>(
         eventName: string,
         handler: RealtimeEventHandler<TPayload>): RealtimeUnsubscribe {
@@ -173,10 +178,7 @@ export class RealtimeClient {
     }
 
     /**
-     * Invokes a hub method by name. Consumers never call `HubConnection.invoke` directly. An
-     * array `request` is spread as individual positional arguments (SignalR hub methods often take
-     * more than one parameter, e.g. `RecoverMessages(conversationId, afterSequence)`) — anything
-     * else is passed as the method's single argument.
+     * Invokes a hub method by name
      */
     async invoke<TRequest = unknown, TResponse = unknown>(
         methodName: string,
@@ -194,7 +196,7 @@ export class RealtimeClient {
         }
     }
 
-    /** Binds this connection to a {@link RealtimeHubDefinition}, giving compile-time-checked event/method names for that hub. */
+    /** Binds this connection to a RealtimeHubDefinition, giving compile-time-checked event/method names for that hub */
     forHub<
         TEvents extends Record<string, unknown>,
         TMethods extends Record<string, RealtimeMethodContract>,
@@ -207,7 +209,9 @@ export class RealtimeClient {
         };
     }
 
-    /** Subscribes to a normalized connection-lifecycle event (`connecting`/`connected`/`reconnecting`/`reconnected`/`disconnected`/`error`). */
+    /**
+     * Subscribes to a normalized connection-lifecycle event (`connecting`/`connected`/`reconnecting`/`reconnected`/`disconnected`/`error`)
+     */
     on(
         event: RealtimeConnectionEventName,
         handler: RealtimeConnectionEventHandler): RealtimeUnsubscribe {
@@ -238,7 +242,9 @@ export class RealtimeClient {
         });
     }
 
-    /** Disconnects and clears all registered connection-lifecycle listeners. Does not remove per-event `subscribe` handlers — unsubscribe those individually first if leaking is a concern. */
+    /**
+     * Disconnects and clears all registered connection-lifecycle listeners
+     */
     async dispose(): Promise<void> {
         await this.disconnect();
         this.listeners.clear();

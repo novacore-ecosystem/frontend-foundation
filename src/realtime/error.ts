@@ -1,6 +1,6 @@
 import type { RealtimeConnectionState } from "./state";
 
-/** Classifies why a {@link RealtimeError} occurred. */
+/** Classifies why a RealtimeError occurred */
 export const RealtimeErrorKinds = {
     ConnectionFailed: "connection_failed",
     InvokeFailed: "invoke_failed",
@@ -16,11 +16,13 @@ export interface RealtimeErrorInit {
     message: string;
     code?: string;
     connectionState?: RealtimeConnectionState;
-    /** The underlying transport error (a SignalR error internally), kept only for logging/debugging. */
+    /** The underlying transport error (a SignalR error internally), kept only for logging/debugging */
     cause?: unknown;
 }
 
-/** The single error type this package's realtime client ever throws — normalizes every SignalR failure mode so consumers never need to know SignalR exists. */
+/**
+ * The single error type this package's realtime client ever throws
+ */
 export class RealtimeError extends Error {
     readonly kind: RealtimeErrorKind;
     readonly code?: string;

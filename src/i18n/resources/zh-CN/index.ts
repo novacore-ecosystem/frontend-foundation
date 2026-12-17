@@ -6,7 +6,7 @@ import { errors } from "./errors";
 import { navigation } from "./navigation";
 import { validation } from "./validation";
 
-/** The Simplified Chinese translation resource. Shape-checked against `typeof en` — see `../en/index.ts`. */
+/** The Simplified Chinese translation resource */
 export const zhCN = {
     common,
     navigation,

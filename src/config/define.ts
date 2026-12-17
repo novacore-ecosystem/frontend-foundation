@@ -12,8 +12,6 @@ export class AppConfigError extends Error {
 
 /**
  * Applies defaults to an app config and validates it
- *
- * @throws {@link AppConfigError} listing every field to fix
  */
 export function defineAppConfig(input: AppConfigInput): AppConfig {
     const messages = input.i18n?.messages ?? {};

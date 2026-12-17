@@ -1,11 +1,4 @@
-/**
- * Common, genuinely cross-application UI terminology — generic actions,
- * statuses, pagination, and table states used the same way by every
- * NovaCore admin surface. This is the English baseline: `vi`/`zh-CN`
- * equivalents are type-checked against this file's shape (`satisfies
- * typeof common`), so an incomplete translation is a compile error, not
- * a silent runtime gap.
- */
+/** Common, genuinely cross-application UI terminology */
 export const common = {
     actions: {
         create: "Create",

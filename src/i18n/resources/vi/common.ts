@@ -1,6 +1,6 @@
 import type { common as enCommon } from "../en/common";
 
-/** Vietnamese translation of `resources/en/common.ts`. Kept shape-complete via `satisfies typeof enCommon`. */
+/** Vietnamese translation of `resources/en/common.ts` */
 export const common = {
     actions: {
         create: "Tạo mới",

@@ -4,37 +4,7 @@ const ISO_DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/u;
 const SLASH_DATE_ONLY = /^(\d{4})\/(\d{2})\/(\d{2})$/u;
 
 /**
- * Parses a {@link DateInput} into a `Date` instance.
- *
- * ## Timezone assumptions (read carefully)
- *
- * `Date` itself has no concept of timezone — it only ever stores a single
- * UTC instant. Every value produced here is that same UTC instant; what
- * differs is which "wall clock" was used to *compute* it:
- *
- * - **Date instance** — cloned as-is, no reinterpretation.
- * - **number** — treated as a Unix timestamp in milliseconds (already an
- *   unambiguous instant, `new Date(number)`).
- * - **Full ISO 8601 strings with a time component** (e.g.
- *   `"2026-08-11T00:00:00Z"`, `"2026-08-11T09:00:00+07:00"`) — parsed via
- *   native `Date` parsing, which is unambiguous because the offset (or `Z`)
- *   is explicit.
- * - **Date-only strings** (`"2026-08-11"` or `"2026/08/11"`, with no time
- *   component) — deliberately interpreted as **local midnight**, i.e. the
- *   calendar date the string names, in the *host system's* timezone. This
- *   is an intentional deviation from the native `Date` constructor, which
- *   treats bare `"YYYY-MM-DD"` strings as **UTC** midnight (a well-known
- *   source of off-by-one-day bugs when the host is behind UTC). Frontend
- *   applications overwhelmingly pass date-only strings meaning "this
- *   calendar day, wherever the user is," so the foundation normalizes both
- *   accepted date-only formats (`-` and `/`) to that same local-midnight
- *   semantic rather than mixing the two native behaviors.
- *
- * If you need `"2026-08-11"` to mean UTC midnight, append `T00:00:00Z`
- * yourself before calling this function — that string form is
- * unambiguous and passed through untouched.
- *
- * @throws {TypeError} if the input cannot be parsed into a valid date.
+ * Parses a DateInput into a `Date` instance
  */
 export function parseDateInput(input: DateInput): Date {
     if (input instanceof Date) {

@@ -1,16 +1,11 @@
-/**
- * Thin, well-documented wrappers around `Intl.NumberFormat`. This module
- * intentionally does not reimplement number formatting — the platform API
- * already handles locale-specific grouping, decimal separators, and digit
- * shaping correctly.
- */
-
 export interface FormatNumberOptions extends Intl.NumberFormatOptions {
-    /** BCP 47 locale tag. Defaults to the runtime's default locale when omitted. */
+    /** BCP 47 locale tag */
     locale?: string;
 }
 
-/** Formats a number using `Intl.NumberFormat` with the given locale/options. */
+/**
+ * Formats a number using `Intl.NumberFormat` with the given locale/options
+ */
 export function formatNumber(
     value: number,
     options: FormatNumberOptions = {}): string {
@@ -19,17 +14,16 @@ export function formatNumber(
 }
 
 export interface FormatDecimalOptions {
-    /** BCP 47 locale tag. Defaults to the runtime's default locale when omitted. */
+    /** BCP 47 locale tag */
     locale?: string;
-    /** Minimum number of fraction digits. Defaults to 0. */
+    /** Minimum number of fraction digits */
     minimumFractionDigits?: number;
-    /** Maximum number of fraction digits. Defaults to 2. */
+    /** Maximum number of fraction digits */
     maximumFractionDigits?: number;
 }
 
 /**
- * Formats a number as a decimal value with a fixed fraction-digit range.
- * Defaults to 0-2 fraction digits (e.g. `1234.5` -> `"1,234.5"`).
+ * Formats a number as a decimal value with a fixed fraction-digit range
  */
 export function formatDecimal(
     value: number,
@@ -49,18 +43,16 @@ export function formatDecimal(
 }
 
 export interface FormatPercentOptions {
-    /** BCP 47 locale tag. Defaults to the runtime's default locale when omitted. */
+    /** BCP 47 locale tag */
     locale?: string;
-    /** Minimum number of fraction digits. Defaults to 0. */
+    /** Minimum number of fraction digits */
     minimumFractionDigits?: number;
-    /** Maximum number of fraction digits. Defaults to 0. */
+    /** Maximum number of fraction digits */
     maximumFractionDigits?: number;
 }
 
 /**
- * Formats a number as a percentage. The input is a fraction (`0.5` -> `"50%"`),
- * matching `Intl.NumberFormat`'s `style: "percent"` semantics — it does not
- * take an already-multiplied value like `50`.
+ * Formats a number as a percentage
  */
 export function formatPercent(
     value: number,

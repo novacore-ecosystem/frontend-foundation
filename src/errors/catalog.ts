@@ -2,7 +2,9 @@ import type { TranslationBundle } from "../i18n/types";
 import { GlobalErrorCodes, type GlobalErrorName } from "./codes";
 import { getErrorCode } from "./translate";
 
-/** Text of one error keyed by locale */
+/**
+ * Text of one error keyed by locale
+ */
 export type ErrorMessages = Readonly<Record<string, string>>;
 
 export interface ErrorCodeDefinition {
@@ -32,15 +34,14 @@ export interface ErrorCatalog<T extends AppCodes = AppCodes> {
     readonly codes: CodesOf<T>;
     /** Texts of the catalog, usable as a translation layer */
     readonly messages: TranslationBundle;
-    /** Whether an error carries the code of the given name */
+    /**
+     * Whether an error carries the code of the given name
+     */
     is(error: unknown, name: keyof CodesOf<T>): boolean;
 }
 
 /**
- * Builds the error codes of an app on top of the global ones.
- *
- * @remarks
- * Throws on a code value used twice, so two services cannot silently share one text.
+ * Builds the error codes of an app on top of the global ones
  */
 export function defineErrorCatalog<const T extends AppCodes>(
     input: ErrorCatalogInput<T> = {},

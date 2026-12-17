@@ -3,14 +3,14 @@ export interface TranslationDictionary {
 }
 
 /**
- * Dictionaries keyed by locale tag.
+ * Dictionaries keyed by locale tag
  */
 export interface TranslationBundle {
     [locale: string]: TranslationDictionary;
 }
 
 /**
- * Where a translator looks up a key.
+ * Where a translator looks up a key
  */
 export interface TranslationSources {
     /** Runtime overrides for the active locale, checked before every layer */

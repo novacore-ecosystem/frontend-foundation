@@ -15,9 +15,7 @@ import type {
 const define = <TRequest, TResponse = void>(method: HttpMethod, path: string) =>
     endpoint<TRequest, TResponse>({ method, path });
 
-/**
- * Endpoints of the signed-in user on the accounts service
- */
+/** Endpoints of the signed-in user on the accounts service */
 export const MeEndpoints = {
     get: define<void, CurrentUser>(HttpMethods.Get, "/me"),
     getDetail: define<void, CurrentUserDetail>(HttpMethods.Get, "/me/detail"),

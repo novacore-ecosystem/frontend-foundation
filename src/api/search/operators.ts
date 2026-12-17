@@ -1,15 +1,4 @@
-/**
- * Mirrors `NovaCore.BuildingBlock.Criteria.Enums.CriteriaOperator`
- * (`BuildingBlock.Criteria/Enums/CriteriaOperator.cs`), as encoded on the
- * wire by `CriteriaOperatorJsonConverter` — the converter maps the C#
- * enum's PascalCase member names to short lowercase codes, and **the
- * codes below (not the C# member names) are the actual wire contract**.
- *
- * Represented as string-literal values directly (not a numeric enum),
- * so a `CriteriaOperator` value serialized with `JSON.stringify` is
- * already byte-identical to what the backend expects — no separate
- * enum-to-wire-code mapping step is needed on the frontend side.
- */
+/** Mirrors `NovaCore.BuildingBlock.Criteria.Enums.CriteriaOperator` (`BuildingBlock.Criteria/Enums/CriteriaOperator.cs`) */
 export const CriteriaOperators = {
     Eq: "eq",
     Ne: "ne",
@@ -27,20 +16,20 @@ export const CriteriaOperators = {
     IsNotNull: "notnull",
 } as const satisfies Record<string, string>;
 
-/** A valid `CriteriaOperator` wire code, e.g. `"eq"` or `"sw"`. */
+/**
+ * A valid `CriteriaOperator` wire code, e.g. `"eq"` or `"sw"`
+ */
 export type CriteriaOperator =
     (typeof CriteriaOperators)[keyof typeof CriteriaOperators];
 
-/**
- * Mirrors `NovaCore.BuildingBlock.Criteria.Requests.SortDirection`,
- * serialized by the backend's `LowerCaseStringEnumConverter` as lowercase
- * strings (`"asc"` / `"desc"`).
- */
+/** Mirrors `NovaCore.BuildingBlock.Criteria.Requests.SortDirection` */
 export const SortDirections = {
     Asc: "asc",
     Desc: "desc",
 } as const satisfies Record<string, string>;
 
-/** A valid `SortDirection` wire value: `"asc"` or `"desc"`. */
+/**
+ * A valid `SortDirection` wire value
+ */
 export type SortDirection =
     (typeof SortDirections)[keyof typeof SortDirections];

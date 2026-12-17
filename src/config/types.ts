@@ -45,7 +45,7 @@ export interface AppConfigInput {
         loginPath?: string;
         /** Page users land on after signing in */
         afterLoginPath?: string;
-        /** Paths open to guests; a trailing `/*` matches everything below */
+        /** Paths open to guests */
         publicPaths?: readonly string[];
     };
     bootstrap?: {

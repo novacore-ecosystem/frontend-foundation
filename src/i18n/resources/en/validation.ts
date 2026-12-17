@@ -1,10 +1,4 @@
-/**
- * Client-side form validation messages — for pairing with this
- * package's `validation` module (`isEmail`, `isSlug`, ...) when a form
- * needs to show *why* a field failed. Distinct from `errors.*`, which
- * translates backend `MessageCode` API error responses, not local form
- * validation.
- */
+/** Client-side form validation messages */
 export const validation = {
     required: "This field is required",
     invalidEmail: "Enter a valid email address",

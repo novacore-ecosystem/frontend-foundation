@@ -1,7 +1,7 @@
 import type { AppConfig } from "./types";
 
 /**
- * Lists what is wrong with a config; disabled modules are not checked
+ * Lists what is wrong with a config
  */
 export function validateAppConfig(config: AppConfig): string[] {
     return [

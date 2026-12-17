@@ -1,4 +1,6 @@
-/** Permission key such as `role:manage` */
+/**
+ * Permission key such as `role:manage`
+ */
 export type Permission = string;
 
 /** Key that grants everything */
@@ -6,9 +8,6 @@ export const ROOT_PERMISSION = "system:root";
 
 /**
  * Checks whether the owned keys grant a permission
- *
- * @remarks
- * Granted by the root key, the exact key, or the `<module>:full` key. Root is never implied by a module key.
  */
 export function hasPermission(
     owned: readonly string[],

@@ -1,8 +1,4 @@
-/**
- * The HTTP methods this client supports. Represented as string-literal
- * values (not a numeric enum) so a method flows straight through to the
- * transport layer without a separate wire-code mapping step.
- */
+/** The HTTP methods this client supports */
 export const HttpMethods = {
     Get: "GET",
     Post: "POST",
@@ -15,7 +11,9 @@ export const HttpMethods = {
 
 export type HttpMethod = (typeof HttpMethods)[keyof typeof HttpMethods];
 
-/** A single query-parameter value; arrays are serialized as repeated keys. */
+/**
+ * A single query-parameter value
+ */
 export type HttpQueryValue =
     | string
     | number
@@ -25,27 +23,23 @@ export type HttpQueryValue =
     | ReadonlyArray<string | number | boolean>;
 
 /**
- * A single, transport-agnostic HTTP request. This is what flows through
- * {@link HttpInterceptor.onRequest} and what {@link HttpClient.request}
- * accepts — no Axios-specific fields exist on this type.
+ * A single, transport-agnostic HTTP request
  */
 export interface HttpRequest<TBody = unknown> {
     method: HttpMethod;
-    /** Request path, relative to the client's configured `baseUrl`. */
+    /** Request path, relative to the client's configured `baseUrl` */
     path: string;
     query?: Record<string, HttpQueryValue>;
     headers?: Record<string, string>;
     body?: TBody;
-    /** Overrides the client's configured default timeout, in milliseconds. */
+    /** Overrides the client's configured default timeout, in milliseconds */
     timeout?: number;
-    /** Standard platform cancellation primitive — never an Axios `CancelToken`. */
+    /** Standard platform cancellation primitive */
     signal?: AbortSignal;
 }
 
 /**
- * A single, transport-agnostic HTTP response. Deliberately does not
- * carry Axios-specific fields (`config`, `request`, `statusText`) — only
- * what a consumer genuinely needs.
+ * A single, transport-agnostic HTTP response
  */
 export interface HttpResponse<T = unknown> {
     data: T;
@@ -53,7 +47,9 @@ export interface HttpResponse<T = unknown> {
     headers: Record<string, string>;
 }
 
-/** Per-request overrides accepted by the convenience methods (`get`, `post`, ...) and `execute`. */
+/**
+ * Per-request overrides accepted by the convenience methods (`get`, `post`, ...) and `execute`
+ */
 export interface HttpRequestOptions {
     query?: Record<string, HttpQueryValue>;
     headers?: Record<string, string>;

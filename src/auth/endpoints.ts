@@ -10,12 +10,7 @@ import type {
 const post = <TRequest, TResponse = void>(path: string) =>
     endpoint<TRequest, TResponse>({ method: HttpMethods.Post, path });
 
-/**
- * Endpoints under `/auth` of the accounts service
- *
- * @remarks
- * Registration, email and password-recovery bodies vary per app, so they are typed as open records.
- */
+/** Endpoints under `/auth` of the accounts service */
 export const AuthEndpoints = {
     login: post<LoginRequest, AuthTokens>("/auth/login"),
     refresh: post<RefreshTokenRequest, AuthTokens>("/auth/refresh"),

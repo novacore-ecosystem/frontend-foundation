@@ -2,7 +2,7 @@ import { HttpError, HttpErrorKinds } from "../http/error";
 import type { InterpolationValues, Translator } from "../i18n/types";
 
 /**
- * Reads the backend code from a thrown error or a response body.
+ * Reads the backend code from a thrown error or a response body
  */
 export function getErrorCode(error: unknown): string | undefined {
     if (typeof error !== "object" || error === null) return undefined;
@@ -12,10 +12,7 @@ export function getErrorCode(error: unknown): string | undefined {
 }
 
 /**
- * Turns any thrown value into text for the user.
- *
- * @remarks
- * Scalar fields of `details` are available as placeholders, e.g. `{{retryAfterSeconds}}`.
+ * Turns any thrown value into text for the user
  */
 export function translateError(error: unknown, t: Translator): string {
     const values = readValues(error);
@@ -39,7 +36,7 @@ function candidateKeys(error: unknown): string[] {
 }
 
 /**
- * Picks the backend message, the only raw text that is safe to show.
+ * Picks the backend message, the only raw text that is safe to show
  */
 function readMessage(error: unknown): string | undefined {
     if (typeof error !== "object" || error === null) return undefined;

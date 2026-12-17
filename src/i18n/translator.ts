@@ -6,7 +6,9 @@ import type {
     Translator,
 } from "./types";
 
-/** Thrown by a translator created with `{ strict: true }` when a key is missing from every source. */
+/**
+ * Thrown by a translator created with `{ strict: true }` when a key is missing from every source
+ */
 export class TranslationMissingError extends Error {
     constructor(
         public readonly key: string,
@@ -17,19 +19,7 @@ export class TranslationMissingError extends Error {
 }
 
 /**
- * Creates a bound translation function from a fixed set of dictionaries.
- *
- * Resolution order for each call: tenant override -> application
- * dictionary -> fallback dictionary -> the key itself. This function
- * contains no framework-specific state (no React context, no Vue
- * composable) — it is a plain closure intended to be wrapped by
- * framework-specific adapters.
- *
- * @example
- * ```ts
- * const translate = createTranslator(sources, { locale: "en" });
- * translate("welcome.message", { name: "Tan" }); // "Hello, Tan"
- * ```
+ * Creates a bound translation function from a fixed set of dictionaries
  */
 export function createTranslator(
     sources: TranslationSources,

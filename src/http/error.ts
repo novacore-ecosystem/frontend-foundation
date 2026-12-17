@@ -1,11 +1,6 @@
 import type { ValidationFieldError } from "../api/error";
 
-/**
- * Classifies why an {@link HttpError} occurred, independent of the
- * transport that produced it. `"api"` means the server responded with a
- * non-2xx status (a normal application-level failure); the other kinds
- * mean the request never got a normal response at all.
- */
+/** Classifies why an HttpError occurred, independent of the transport that produced it */
 export const HttpErrorKinds = {
     Network: "network",
     Timeout: "timeout",
@@ -20,25 +15,21 @@ export type HttpErrorKind =
 export interface HttpErrorInit {
     kind: HttpErrorKind;
     message: string;
-    /** HTTP status code, present only for {@link HttpErrorKinds.Api}. */
+    /** HTTP status code, present only for HttpErrorKinds.Api */
     status?: number;
-    /** Backend error/message code, e.g. `ApiResponse.messageCode` — see `MessageCode` in `../api/error`. */
+    /** Backend error/message code, e.g. `ApiResponse.messageCode` */
     code?: string;
-    /** Raw `ApiResponse.details`, whatever shape the backend happened to send. */
+    /** Raw `ApiResponse.details`, whatever shape the backend happened to send */
     details?: unknown;
-    /** Parsed per-field validation errors, when `details` matches that shape. See `ValidationFieldError`'s doc comment for the current backend-population caveat. */
+    /** Parsed per-field validation errors, when `details` matches that shape */
     validationErrors?: ValidationFieldError[];
     requestId?: string;
-    /** The underlying transport error (an Axios error internally), kept only for logging/debugging — not part of the stable public contract. */
+    /** The underlying transport error (an Axios error internally), kept only for logging/debugging */
     cause?: unknown;
 }
 
 /**
- * The single error type this package's HTTP client ever throws.
- * Normalizes every Axios failure mode (network error, timeout,
- * cancellation, non-2xx response, anything else) into one shape so
- * consumers never need to know Axios exists — see `client.ts`'s
- * `normalizeAxiosError`.
+ * The single error type this package's HTTP client ever throws
  */
 export class HttpError extends Error {
     readonly kind: HttpErrorKind;

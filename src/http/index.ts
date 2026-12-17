@@ -1,10 +1,3 @@
-/**
- * Framework-agnostic typed HTTP client. Axios is this module's internal
- * transport (see `client.ts`) — it is never exposed here or anywhere
- * else in this package's public API. Import from
- * `@novacore/frontend-foundation/http` (or the package root) without
- * installing Axios yourself.
- */
 export { HttpMethods } from "./types";
 export type {
     HttpMethod,

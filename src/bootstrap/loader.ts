@@ -24,17 +24,18 @@ interface Entry {
 }
 
 export interface BootstrapLoader {
-    /** Returns the document of a language; never rejects */
+    /**
+     * Returns the document of a language
+     */
     load(language: string): Promise<AppBootstrap>;
-    /** Forgets every cached document */
+    /**
+     * Forgets every cached document
+     */
     clear(): void;
 }
 
 /**
  * Creates a per-language cache over the bootstrap endpoint
- *
- * @remarks
- * Concurrent loads of one language share a request. A failure serves the last good document, or the empty one, and is retried after the revalidation window.
  */
 export function createBootstrapLoader(
     options: BootstrapLoaderOptions,

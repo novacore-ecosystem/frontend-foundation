@@ -6,20 +6,17 @@ import type { TokenProvider } from "./token-provider";
 export const DEFAULT_HTTP_TIMEOUT_MS = 30_000;
 
 /**
- * Retry configuration for transient failures. Off by default
- * (`enabled` defaults to falsy) — the client never silently retries
- * unless a consumer opts in, since retrying an unsafe mutation
- * (`POST`/`PUT`/`PATCH`) without care can duplicate side effects.
+ * Retry configuration for transient failures
  */
 export interface RetryOptions {
     enabled?: boolean;
-    /** Total attempts including the first, e.g. `3` = 1 try + 2 retries. Defaults to {@link DEFAULT_RETRY_ATTEMPTS}. */
+    /** Total attempts including the first, e.g. `3` = 1 try + 2 retries */
     attempts?: number;
-    /** Fixed delay, or a function of the zero-based attempt number, in milliseconds. Defaults to exponential backoff capped at 10s. */
+    /** Fixed delay, or a function of the zero-based attempt number, in milliseconds */
     delayMs?: number | ((attempt: number) => number);
-    /** Methods eligible for retry. Defaults to {@link DEFAULT_RETRYABLE_METHODS} — safe, idempotent methods only. */
+    /** Methods eligible for retry */
     methods?: readonly HttpMethod[];
-    /** Overrides the default retryable-error check (network/timeout errors and 5xx responses). */
+    /** Overrides the default retryable-error check (network/timeout errors and 5xx responses) */
     shouldRetry?: (error: HttpError, attempt: number) => boolean;
 }
 
@@ -31,15 +28,17 @@ export const DEFAULT_RETRYABLE_METHODS: readonly HttpMethod[] = [
     "OPTIONS",
 ];
 
-/** Global configuration for a single {@link HttpClient} instance. */
+/**
+ * Global configuration for a single HttpClient instance
+ */
 export interface HttpClientOptions {
     baseUrl?: string;
-    /** Default request timeout in milliseconds. Defaults to {@link DEFAULT_HTTP_TIMEOUT_MS}. */
+    /** Default request timeout in milliseconds */
     timeout?: number;
     headers?: Record<string, string>;
-    /** Sends cookies/credentials on cross-origin requests. */
+    /** Sends cookies/credentials on cross-origin requests */
     withCredentials?: boolean;
-    /** Supplies the `Authorization: Bearer <token>` header, and handles 401 recovery via `refreshAccessToken`. */
+    /** Supplies the `Authorization: Bearer <token>` header, and handles 401 recovery via `refreshAccessToken` */
     tokenProvider?: TokenProvider;
     retry?: RetryOptions;
     interceptors?: HttpInterceptor[];

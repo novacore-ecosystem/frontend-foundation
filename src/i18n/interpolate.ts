@@ -8,10 +8,7 @@ function escapeRegExp(value: string): string {
 }
 
 /**
- * Substitutes `{{name}}`-style placeholders (delimiters configurable via
- * `options`) with values from `values`. A placeholder with no matching
- * value is left untouched (rather than silently emptied) so missing
- * interpolation data stays visible during development.
+ * Substitutes `{{name}}`-style placeholders (delimiters configurable via `options`) with values from `values`
  */
 export function interpolate(
     template: string,

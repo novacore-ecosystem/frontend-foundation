@@ -1,24 +1,22 @@
 /**
- * Framework-agnostic string utilities.
- *
- * All functions treat `null`/`undefined` as empty input where applicable and
- * are Unicode-aware (operate on code points, not UTF-16 code units, where it
- * matters for correctness — e.g. truncate/slugify with astral characters).
+ * Returns true if the value is `null`, `undefined`, or an empty string
  */
-
-/** Returns true if the value is `null`, `undefined`, or an empty string. */
 export function isNullOrEmpty(
     value: string | null | undefined,
 ): value is null | undefined | "" {
     return value === null || value === undefined || value === "";
 }
 
-/** Returns true if the value is `null`, `undefined`, or contains only whitespace. */
+/**
+ * Returns true if the value is `null`, `undefined`, or contains only whitespace
+ */
 export function isBlank(value: string | null | undefined): boolean {
     return isNullOrEmpty(value) || value.trim().length === 0;
 }
 
-/** Coerces any value to a string safely, without throwing. `null`/`undefined` become `""`. */
+/**
+ * Coerces any value to a string safely, without throwing
+ */
 export function toStringSafe(value: unknown): string {
     if (value === null || value === undefined) return "";
     if (typeof value === "string") return value;
@@ -37,13 +35,17 @@ export function toStringSafe(value: unknown): string {
     }
 }
 
-/** Trims and collapses internal whitespace runs into a single space. */
+/**
+ * Trims and collapses internal whitespace runs into a single space
+ */
 export function normalizeString(value: string | null | undefined): string {
     if (isNullOrEmpty(value)) return "";
     return value.trim().replace(/\s+/gu, " ");
 }
 
-/** Uppercases the first code point of the string; leaves the rest untouched. */
+/**
+ * Uppercases the first code point of the string
+ */
 export function capitalize(value: string | null | undefined): string {
     if (isNullOrEmpty(value)) return "";
     const chars = Array.from(value);
@@ -52,7 +54,9 @@ export function capitalize(value: string | null | undefined): string {
     return first.toLocaleUpperCase() + rest.join("");
 }
 
-/** Splits a string into normalized words, handling camelCase, spaces, and separators like `-`/`_`. */
+/**
+ * Splits a string into normalized words, handling camelCase, spaces, and separators like `-`/`_`
+ */
 function toWords(value: string | null | undefined): string[] {
     if (isNullOrEmpty(value)) return [];
     return value
@@ -63,7 +67,9 @@ function toWords(value: string | null | undefined): string[] {
         .filter(w => w.length > 0);
 }
 
-/** Converts a string to camelCase, e.g. "hello world" -> "helloWorld". */
+/**
+ * Converts a string to camelCase, e.g. "hello world" -> "helloWorld"
+ */
 export function camelCase(value: string | null | undefined): string {
     const words = toWords(value);
     if (words.length === 0) return "";
@@ -77,7 +83,9 @@ export function camelCase(value: string | null | undefined): string {
         .join("");
 }
 
-/** Converts a string to PascalCase, e.g. "hello world" -> "HelloWorld". */
+/**
+ * Converts a string to PascalCase, e.g. "hello world" -> "HelloWorld"
+ */
 export function pascalCase(value: string | null | undefined): string {
     const words = toWords(value);
     return words
@@ -88,14 +96,18 @@ export function pascalCase(value: string | null | undefined): string {
         .join("");
 }
 
-/** Converts a string to kebab-case, e.g. "Hello World" -> "hello-world". */
+/**
+ * Converts a string to kebab-case, e.g. "Hello World" -> "hello-world"
+ */
 export function kebabCase(value: string | null | undefined): string {
     return toWords(value)
         .map(w => w.toLocaleLowerCase())
         .join("-");
 }
 
-/** Converts a string to snake_case, e.g. "Hello World" -> "hello_world". */
+/**
+ * Converts a string to snake_case, e.g. "Hello World" -> "hello_world"
+ */
 export function snakeCase(value: string | null | undefined): string {
     return toWords(value)
         .map(w => w.toLocaleLowerCase())
@@ -103,14 +115,12 @@ export function snakeCase(value: string | null | undefined): string {
 }
 
 export interface TruncateOptions {
-    /** String appended when truncation occurs. Defaults to "…". */
+    /** String appended when truncation occurs */
     suffix?: string;
 }
 
 /**
- * Truncates a string to at most `maxLength` code points (counting the
- * suffix), operating on Unicode code points rather than UTF-16 units so
- * surrogate pairs (e.g. emoji) are not split.
+ * Truncates a string to at most `maxLength` code points (counting the suffix)
  */
 export function truncate(
     value: string | null | undefined,
@@ -128,16 +138,14 @@ export function truncate(
 }
 
 export interface SlugifyOptions {
-    /** Separator used between words. Defaults to "-". */
+    /** Separator used between words */
     separator?: string;
-    /** Lowercase the result. Defaults to true. */
+    /** Lowercase the result */
     lowercase?: boolean;
 }
 
 /**
- * Converts a string into a URL-safe slug: Unicode diacritics are stripped
- * via NFKD normalization, non-alphanumeric runs become the separator, and
- * leading/trailing separators are removed.
+ * Converts a string into a URL-safe slug
  */
 export function slugify(
     value: string | null | undefined,

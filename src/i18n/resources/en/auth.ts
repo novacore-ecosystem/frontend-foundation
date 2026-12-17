@@ -1,4 +1,4 @@
-/** Shared authentication-screen terminology. */
+/** Shared authentication-screen terminology */
 export const auth = {
     login: "Log in",
     logout: "Log out",

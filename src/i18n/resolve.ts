@@ -1,7 +1,7 @@
 import type { TranslationDictionary, TranslationSources } from "./types";
 
 /**
- * Reads a key from a dictionary that is flat, nested or a mix of both.
+ * Reads a key from a dictionary that is flat, nested or a mix of both
  */
 export function lookupTranslationKey(
     dict: TranslationDictionary | undefined,
@@ -28,7 +28,7 @@ export interface ResolveTranslationResult {
 }
 
 /**
- * Resolves a key: overrides, then each layer in the locale, then each layer in the fallback locale.
+ * Resolves a key
  */
 export function resolveTranslation(
     key: string,

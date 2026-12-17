@@ -4,7 +4,9 @@ import type {
     CriteriaSort,
 } from "./types";
 
-/** `null` means "not comparable" (e.g. mismatched types, or either side is `null`/`undefined`) — callers must treat that as "does not match," never as equal. */
+/**
+ * `null` means "not comparable" (e.g. mismatched types, or either side is `null`/`undefined`)
+ */
 function compare(a: unknown, b: unknown): number | null {
     if (typeof a === "number" && typeof b === "number") return a - b;
     if (typeof a === "string" && typeof b === "string")
@@ -85,12 +87,7 @@ function matchesFilter(
 }
 
 /**
- * Client-side evaluator for `CriteriaFilter[]` — for consumers that need to apply the real
- * filter contract *locally* (e.g. against an already-fetched page of results) when no
- * backend `/search` endpoint exists yet for that entity. This is not a substitute for
- * server-side filtering: it only ever sees whatever rows are already in memory. Field
- * values are read via plain property access (`row[filter.field]`), matching the wire
- * contract's field-name-agnostic design — see `CriteriaFilter`'s doc comment.
+ * Client-side evaluator for `CriteriaFilter[]`
  */
 export function applyCriteriaFilters<T>(
     rows: T[],
@@ -103,7 +100,9 @@ export function applyCriteriaFilters<T>(
     );
 }
 
-/** Client-side evaluator for `CriteriaSort[]` — same "local-only, not a server substitute" caveat as `applyCriteriaFilters`. Stable multi-field sort: ties on the first field are broken by the next, matching the backend's `ThenBy` chain semantics. Incomparable values (e.g. `null`) sort as equal to everything, deferring to the next sort field. */
+/**
+ * Client-side evaluator for `CriteriaSort[]`
+ */
 export function applyCriteriaSorts<T>(rows: T[], sorts: CriteriaSort[]): T[] {
     if (sorts.length === 0) return rows;
     return [...rows].sort((a, b) => {

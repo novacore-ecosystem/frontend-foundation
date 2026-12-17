@@ -52,7 +52,9 @@ function extractRequestId(headers: unknown): string | undefined {
     return normalized["x-request-id"] ?? normalized["x-correlation-id"];
 }
 
-/** Recognizes `ApiResponse.details` as a `ValidationFieldError[]` only when every element actually matches that shape — see that type's doc comment for why the backend rarely populates it today. */
+/**
+ * Recognizes `ApiResponse.details` as a `ValidationFieldError[]` only when every element actually matches that shape
+ */
 function extractValidationErrors(
     details: unknown,
 ): ValidationFieldError[] | undefined {
@@ -70,10 +72,7 @@ function extractValidationErrors(
 }
 
 /**
- * The single normalization boundary between Axios and this package's
- * public {@link HttpError} — the only place in the module allowed to
- * reference Axios error internals. See `HttpErrorKinds`' doc comment
- * for what each kind means.
+ * The single normalization boundary between Axios and this package's public HttpError
  */
 function normalizeAxiosError(error: unknown): HttpError {
     if (axios.isCancel(error)) {
@@ -149,10 +148,7 @@ function computeRetryDelay(
 }
 
 /**
- * Framework-agnostic HTTP client. Owns exactly one Axios instance per
- * `HttpClient` (never one per request — see `#21` in the phase spec)
- * and never leaks Axios types through its public surface; every method
- * returns/throws only `HttpResponse`/`HttpError`.
+ * Framework-agnostic HTTP client
  */
 export class HttpClient {
     private readonly transport: AxiosInstance;
@@ -168,7 +164,9 @@ export class HttpClient {
         });
     }
 
-    /** Registers an interceptor and returns a function that removes it. */
+    /**
+     * Registers an interceptor and returns a function that removes it
+     */
     use(interceptor: HttpInterceptor): () => void {
         this.interceptors.push(interceptor);
         return () => {
@@ -177,7 +175,9 @@ export class HttpClient {
         };
     }
 
-    /** The low-level entry point every convenience method and `execute` funnels through. */
+    /**
+     * The low-level entry point every convenience method and `execute` funnels through
+     */
     async request<T = unknown>(request: HttpRequest): Promise<HttpResponse<T>> {
         let resolvedRequest = request;
         for (const interceptor of this.interceptors) {
@@ -356,20 +356,7 @@ export class HttpClient {
     }
 
     /**
-     * Executes an {@link EndpointDefinition}. Request keys matching `:name` tokens in the
-     * endpoint's path become route params; the rest become query params (`GET`/`HEAD`/`DELETE`/
-     * `OPTIONS`) or the JSON body (`POST`/`PUT`/`PATCH`).
-     *
-     * Every backend service wraps its responses in the `ApiResponse<T>` envelope (`../api/response`)
-     * — `success`/`message`/`messageCode`/`data` — never the bare `T` an `EndpointDefinition`'s
-     * `TResponse` describes. This method is the one place that envelope is unwrapped: on
-     * `success: false` (which the backend can send on an HTTP 200, not just a non-2xx status — see
-     * `ApiResponse`'s own doc comment) it throws an {@link HttpError} carrying the envelope's
-     * `message`/`messageCode`/`details`, exactly like every consuming application's own
-     * hand-rolled `unwrapApiResponse` helper already did; otherwise it returns `envelope.data`.
-     * The plain `get`/`post`/`put`/... convenience methods above intentionally do NOT do this —
-     * they return the raw Axios body, for callers that need the envelope itself or that talk to a
-     * non-`ApiResponse` endpoint.
+     * Executes an EndpointDefinition
      */
     async execute<TRequest = void, TResponse = unknown>(
         def: EndpointDefinition<TRequest, TResponse>,

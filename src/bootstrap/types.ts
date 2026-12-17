@@ -1,7 +1,7 @@
 export type JsonObject = Record<string, unknown>;
 
 export interface AppBootstrap {
-    /** Changes whenever any layer changes; not unique across languages */
+    /** Changes whenever any layer changes */
     version: string;
     /** Merged app and tenant settings */
     settings: JsonObject;

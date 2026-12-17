@@ -3,9 +3,7 @@ import { endpoint } from "../http/endpoint";
 import { HttpMethods } from "../http/types";
 import type { NotificationItem, NotificationListRequest } from "./types";
 
-/**
- * Endpoints of the signed-in user's notifications
- */
+/** Endpoints of the signed-in user's notifications */
 export const NotificationEndpoints = {
     list: endpoint<
         NotificationListRequest,
