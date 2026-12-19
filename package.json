@@ -1,5 +1,5 @@
 {
-  "name": "@novacore/frontend-foundation",
+  "name": "@novacore-ecosystem/frontend-foundation",
   "version": "0.2.0",
   "description": "Framework-agnostic frontend foundation: tenant bootstrap, i18n resolution, date/number/currency/phone/string utilities.",
   "type": "module",
@@ -36,6 +36,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build",
     "format": "prettier --write src tests && eslint -c eslint.format.config.mjs --fix src"
   },
   "keywords": [
@@ -47,7 +48,14 @@
   ],
   "author": "",
   "license": "UNLICENSED",
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novacore-ecosystem/frontend-foundation.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
   "packageManager": "pnpm@10.15.0",
   "devDependencies": {
     "@stylistic/eslint-plugin": "^4.4.1",
