@@ -1,6 +1,6 @@
 # Backend Contract Synchronization
 
-`@novacore/frontend-foundation` mirrors a specific set of the backend's shared Building Blocks. This document is the map between "what's in this package" and "where it actually comes from in the backend" — so that when the backend changes, any developer (on any machine, with only the backend repo checked out) can find the canonical source in seconds, without depending on this document ever being perfectly up to date.
+`@novacore-ecosystem/frontend-foundation` mirrors a specific set of the backend's shared Building Blocks. This document is the map between "what's in this package" and "where it actually comes from in the backend" — so that when the backend changes, any developer (on any machine, with only the backend repo checked out) can find the canonical source in seconds, without depending on this document ever being perfectly up to date.
 
 All backend paths below are **repository-relative to the backend repository root**, referred to as `core-backend/` (the checkout may be named differently locally — never rely on a machine-specific absolute path; see "Path policy" below).
 

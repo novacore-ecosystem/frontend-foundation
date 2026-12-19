@@ -4,7 +4,11 @@ All notable changes to this package will be documented in this file.
 
 ## [Unreleased]
 
-Initial implementation of the framework-agnostic foundation layer. Not yet published.
+Initial implementation of the framework-agnostic foundation layer.
+
+### Changed
+
+- **BREAKING:** package renamed from `@novacore/frontend-foundation` to `@novacore-ecosystem/frontend-foundation` (GitHub Packages requires the scope to equal the owner); published to `https://npm.pkg.github.com` by the `Publish` workflow on `v*` tags.
 
 ### Added (2026-09-15 — Auth service email-confirmation/registration-defaults audit)
 

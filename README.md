@@ -1,8 +1,31 @@
-# @novacore/frontend-foundation
+# @novacore-ecosystem/frontend-foundation
 
 The framework-agnostic layer of the NovaCore frontend: app config, contracts of the shared backend services, translation, bootstrap, errors, HTTP and realtime clients, formatting utilities. No React, no Next.js, no UI.
 
 Next.js apps use it together with `@novacore/frontend-next` (sessions, provider, hooks) and, optionally, `@novacore/frontend-next-shadcn` (UI).
+
+## Install
+
+The package is published to GitHub Packages. In the consuming repo add `.npmrc`:
+
+```
+@novacore-ecosystem:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+`NODE_AUTH_TOKEN` is a personal access token with `read:packages` (in CI, `GITHUB_TOKEN` with `packages: read`). Then:
+
+```bash
+pnpm add @novacore-ecosystem/frontend-foundation
+```
+
+## Release
+
+Bump `version` in `package.json`, update `CHANGELOG.md`, then push a matching tag. The `Publish` workflow checks the tag against the version and publishes.
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
 
 ## App config
 
@@ -10,7 +33,7 @@ Everything an app customizes is declared once:
 
 ```ts
 // nova.config.ts
-import { defineAppConfig } from "@novacore/frontend-foundation/config";
+import { defineAppConfig } from "@novacore-ecosystem/frontend-foundation/config";
 import { messages } from "./i18n/messages";
 
 export const config = defineAppConfig({
@@ -44,8 +67,8 @@ Import from the `/config` entry in files that reach Next.js middleware: it does 
 | `defineErrorCatalog`, `GlobalErrorCodes`, `translateError` | Error codes and their texts |
 | `AuthEndpoints`, `MeEndpoints`, `NotificationEndpoints`, `NotificationHub` | Contracts shared by every app |
 | `hasPermission`, `hasAnyPermission`, `hasAllPermissions` | Permission checks |
-| `@novacore/frontend-foundation/http` | Typed HTTP client |
-| `@novacore/frontend-foundation/realtime` | Typed hub client |
+| `@novacore-ecosystem/frontend-foundation/http` | Typed HTTP client |
+| `@novacore-ecosystem/frontend-foundation/realtime` | Typed hub client |
 | date, number, currency, phone, string, validation | Utilities |
 
 ## Translation order
@@ -66,7 +89,7 @@ This package owns only the codes every service shares. An app extends them in on
 
 ```ts
 // errors.ts
-import { defineErrorCatalog } from "@novacore/frontend-foundation";
+import { defineErrorCatalog } from "@novacore-ecosystem/frontend-foundation";
 
 export const errors = defineErrorCatalog({
     codes: {

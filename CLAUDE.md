@@ -7,7 +7,7 @@ This project uses OpenWolf for context management. Read and follow .wolf/OPENWOL
 
 # CLAUDE.md
 
-`@novacore/frontend-foundation` is the framework-agnostic layer of the NovaCore frontend. Usage is in `README.md`.
+`@novacore-ecosystem/frontend-foundation` is the framework-agnostic layer of the NovaCore frontend. Usage is in `README.md`.
 
 ## Rules
 
