@@ -124,3 +124,6 @@ pnpm test
 pnpm build
 pnpm format
 ```
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.
