@@ -8,6 +8,7 @@ Initial implementation of the framework-agnostic foundation layer.
 
 ### Changed
 
+- **BREAKING:** the bootstrap loader sends the language in the `Accept-Language` header instead of the `language` query value; `AppBootstrap` gains `language`, the language the server used.
 - **BREAKING:** package renamed from `@novacore/frontend-foundation` to `@novacore-ecosystem/frontend-foundation` (GitHub Packages requires the scope to equal the owner); published to `https://npm.pkg.github.com` by the `Publish` workflow on `v*` tags.
 
 ### Added (2026-09-15 — Auth service email-confirmation/registration-defaults audit)

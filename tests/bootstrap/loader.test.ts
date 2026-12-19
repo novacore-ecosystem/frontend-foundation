@@ -3,6 +3,7 @@ import { createBootstrapLoader, EMPTY_BOOTSTRAP } from "../../src/bootstrap";
 
 const document = (version: string) => ({
     version,
+    language: "vi",
     settings: {},
     configuration: {},
     dictionary: { hello: version },
@@ -36,10 +37,11 @@ describe("createBootstrapLoader", () => {
         const { loader, fetcher, headersOf } = setup(ok("1"));
         expect(await loader.load("vi")).toEqual(document("1"));
         expect(fetcher).toHaveBeenCalledWith(
-            "http://gw/api/tenancy/bootstrap?language=vi",
+            "http://gw/api/tenancy/bootstrap",
             expect.anything(),
         );
         expect(headersOf(0)["X-Tenant-Client-Key"]).toBe("key");
+        expect(headersOf(0)["Accept-Language"]).toBe("vi");
     });
 
     it("serves the cache inside the window", async () => {

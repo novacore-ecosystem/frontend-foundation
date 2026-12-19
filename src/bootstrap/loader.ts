@@ -48,13 +48,13 @@ export function createBootstrapLoader(
 
     const request = async (language: string): Promise<AppBootstrap> => {
         const cached = entries.get(language)?.data;
-        const query = new URLSearchParams({ language });
         const headers: Record<string, string> = {
             "X-Tenant-Client-Key": options.clientKey,
+            "Accept-Language": language,
         };
         if (cached?.version) headers["If-None-Match"] = `"${cached.version}"`;
 
-        const url = `${options.baseUrl.replace(/\/+$/, "")}/bootstrap?${query}`;
+        const url = `${options.baseUrl.replace(/\/+$/, "")}/bootstrap`;
         const response = await fetcher(
             url,
             {
