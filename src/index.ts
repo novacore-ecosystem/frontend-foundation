@@ -5,6 +5,7 @@ export * from "./date";
 export * from "./number";
 export * from "./currency";
 export * from "./phone";
+export * from "./secret";
 export * from "./string";
 export * from "./api";
 export * from "./validation";
