@@ -1,5 +1,5 @@
 /**
- * Permission key such as `role:manage`
+ * Permission key such as `account-service:roles:manage`
  */
 export type Permission = string;
 
