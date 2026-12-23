@@ -5,6 +5,7 @@ export default defineConfig({
     "src/index.ts",
     "src/http/index.ts",
     "src/realtime/index.ts",
+    "src/chat/index.ts",
     "src/config/index.ts",
   ],
   format: ["esm"],
