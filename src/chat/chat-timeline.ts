@@ -34,7 +34,7 @@ export function createTimeline(
  */
 function findBlockIndex(blocks: ChatBlock[], sequence: number): number {
   for (let i = blocks.length - 1; i >= 0; i--) {
-    if (blocks[i].firstSequence <= sequence) return i;
+    if (blocks[i]!.firstSequence <= sequence) return i;
   }
 
   return -1;
@@ -55,9 +55,9 @@ function withMessage(
 ): { block: ChatBlock; replaced: boolean } {
   const list = block.messages;
   let at = list.length;
-  while (at > 0 && list[at - 1].sequence > message.sequence) at--;
+  while (at > 0 && list[at - 1]!.sequence > message.sequence) at--;
 
-  const isSame = at > 0 && list[at - 1].sequence === message.sequence;
+  const isSame = at > 0 && list[at - 1]!.sequence === message.sequence;
   const messages = isSame
     ? [...list.slice(0, at - 1), message, ...list.slice(at)]
     : [...list.slice(0, at), message, ...list.slice(at)];
@@ -100,7 +100,7 @@ export function insertMessage(
       blockOf[message.id] = block.id;
     }
   } else {
-    const target = blocks[index];
+    const target = blocks[index]!;
     const isAfterEnd = message.sequence > target.lastSequence;
     const isLast = index === blocks.length - 1;
     const isFull = target.messages.length >= timeline.blockSize;
@@ -161,12 +161,12 @@ export function patchMessage(
   if (!blockId) return timeline;
 
   const blockIndex = timeline.blocks.findIndex(x => x.id === blockId);
-  const block = timeline.blocks[blockIndex];
+  const block = timeline.blocks[blockIndex]!;
   const at = block.messages.findIndex(x => x.id === messageId);
   if (at < 0) return timeline;
 
   const messages = [...block.messages];
-  messages[at] = patch(messages[at]);
+  messages[at] = patch(messages[at]!);
   const blocks = [...timeline.blocks];
   blocks[blockIndex] = { ...block, messages };
 
@@ -249,8 +249,8 @@ export function findGaps(timeline: ChatTimeline): ChatGap[] {
   const { blocks } = timeline;
 
   for (let i = 1; i < blocks.length; i++) {
-    const from = blocks[i - 1].lastSequence + 1;
-    const to = blocks[i].firstSequence - 1;
+    const from = blocks[i - 1]!.lastSequence + 1;
+    const to = blocks[i]!.firstSequence - 1;
     if (to >= from) gaps.push({ from, to });
   }
 
