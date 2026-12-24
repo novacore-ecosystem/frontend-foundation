@@ -71,6 +71,8 @@ export interface ChatStoreState {
   open: (conversationId: string) => Promise<void>;
   loadOlder: (conversationId: string) => Promise<void>;
   fillGaps: (conversationId: string) => Promise<void>;
+  /** Fetches what arrived while the connection was down */
+  resync: (conversationId: string) => Promise<void>;
   send: (conversationId: string, content: string) => Promise<void>;
   resend: (conversationId: string, clientMessageId: string) => Promise<void>;
   react: (
@@ -212,6 +214,23 @@ export function chatStoreInitializer(options: ChatStoreOptions) {
             update(conversationId, t => insertMessages(t, page));
           }
         });
+      },
+
+      resync: async conversationId => {
+        if (timelineOf(conversationId).blocks.length === 0) return;
+
+        await exclusive(`resync:${conversationId}`, async () => {
+          let page: ChatMessage[];
+          do {
+            page = await gateway.listMessages({
+              conversationId,
+              afterSequence: timelineOf(conversationId).latestSequence,
+              limit: PAGE_SIZE,
+            });
+            update(conversationId, t => insertMessages(t, page));
+          } while (page.length >= PAGE_SIZE);
+        });
+        await store.fillGaps(conversationId);
       },
 
       send: async (conversationId, content) => {
