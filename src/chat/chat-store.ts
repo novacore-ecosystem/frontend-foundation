@@ -6,6 +6,7 @@ import {
   insertMessage,
   insertMessages,
   noteLatest,
+  patchMessage,
   oldestSequence,
   recallMessage,
   retryPending,
@@ -52,6 +53,8 @@ export interface ChatStoreState {
   /** Live events: all go through the same insert path */
   receive: (message: ChatMessage) => void;
   receiveMany: (conversationId: string, messages: ChatMessage[]) => void;
+  /** The server sent the new state of a message (recall, reactions) */
+  applyChange: (message: ChatMessage) => void;
   applyRecall: (
     conversationId: string,
     messageId: string,
@@ -136,6 +139,16 @@ export function chatStoreInitializer(options: ChatStoreOptions) {
 
       receiveMany: (conversationId, messages) => {
         update(conversationId, t => insertMessages(t, messages));
+      },
+
+      applyChange: message => {
+        update(message.conversationId, t =>
+          patchMessage(t, message.id, old => ({
+            ...old,
+            status: message.status,
+            recalledAt: message.recalledAt,
+            reactions: message.reactions,
+          })));
       },
 
       applyRecall: (conversationId, messageId, recalledAt) => {
