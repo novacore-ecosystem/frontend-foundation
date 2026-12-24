@@ -126,4 +126,19 @@ describe("chat store", () => {
     expect(flattenMessages(get().timelines.c1)[1].reactions)
       .toEqual([{ participantId: "p1", type: "Love" }]);
   });
+
+  it("replaces recall and reactions with the state the server sent", async () => {
+    const { get } = makeStore(range(1, 3));
+    await get().open("c1");
+
+    get().applyChange(msg(2, {
+      status: "Recalled",
+      recalledAt: "2026-12-23T11:00:00Z",
+      reactions: [{ participantId: "p9", type: "Haha" }],
+    }));
+
+    const changed = flattenMessages(get().timelines.c1)[1];
+    expect(changed.status).toBe("Recalled");
+    expect(changed.reactions).toEqual([{ participantId: "p9", type: "Haha" }]);
+  });
 });
