@@ -141,4 +141,15 @@ describe("chat store", () => {
     expect(changed.status).toBe("Recalled");
     expect(changed.reactions).toEqual([{ participantId: "p9", type: "Haha" }]);
   });
+
+  it("fetches everything after the last known message on resync", async () => {
+    const all = range(1, 5);
+    const { get } = makeStore(all);
+    await get().open("c1");
+    all.push(msg(6), msg(7));
+
+    await get().resync("c1");
+
+    expect(flattenMessages(get().timelines.c1).length).toBe(7);
+  });
 });
