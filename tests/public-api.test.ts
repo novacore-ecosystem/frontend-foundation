@@ -15,6 +15,7 @@ describe("public API", () => {
         "AuthEndpoints",
         "MeEndpoints",
         "NotificationEndpoints",
+        "TenantLookupEndpoints",
     ])("exports %s", name => {
         expect(api).toHaveProperty(name);
     });
